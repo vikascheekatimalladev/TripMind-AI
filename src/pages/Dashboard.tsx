@@ -13,6 +13,7 @@ import {
   Wallet,
   Coins,
   MapPin,
+  Plane,
 } from 'lucide-react'
 import { destinations, makeGraph } from '../ai/graph'
 import type { Trip, Leg } from '../ai/planner'
@@ -75,6 +76,7 @@ export default function Dashboard({
   save: () => void
   generate: Generate
 }) {
+  const [stamping, stamp] = useState(false)
   const [index, setIndex] = useState(0)
   const [segment, inspect] = useState(-1)
   const { city, base, budget, pace, interests } = trip.settings
@@ -109,7 +111,14 @@ export default function Dashboard({
             <h1>{city} itinerary</h1>
             <p className="mt-2 muted">{interests.join(' · ')}</p>
           </div>
-          <div className="flex gap-2 flex-wrap">
+          <div className="relative flex gap-2 flex-wrap">
+            {saved && stamping && (
+              <div className="passport" role="status" onAnimationEnd={() => stamp(false)}>
+                <Plane size={20} />
+                <strong>Trip saved</strong>
+                <span>{city} · IN</span>
+              </div>
+            )}
             <a className="btn" href={'#edit/' + trip.id}>
               <Pencil size={16} />
               Edit
@@ -125,7 +134,14 @@ export default function Dashboard({
             >
               <Printer size={16} /> Print / PDF
             </button>
-            <button className="btn primary" onClick={save} disabled={saved}>
+            <button
+              className="btn primary"
+              onClick={() => {
+                stamp(true)
+                save()
+              }}
+              disabled={saved}
+            >
               {saved ? <Check size={17} /> : <Bookmark size={17} />}
               {saved ? 'Saved' : 'Save trip'}
             </button>

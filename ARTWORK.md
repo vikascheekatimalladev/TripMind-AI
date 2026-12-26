@@ -19,3 +19,15 @@ Photorealistic-natural. A single premium travel magazine photograph of Bengaluru
 ### public/images/visakhapatnam.webp
 
 Photorealistic-natural. A single premium travel magazine photograph of Visakhapatnam, Andhra Pradesh, South India. A sunny elevated view from Kailasagiri hill of the curving shoreline along the scenic Beach Road and lush green hills meeting sparkling azure blue Bay of Bengal, Visakhapatnam seaside city buildings, bright blue sky with light clouds, a few tropical fronds framing. Horizontal 3:2 landscape. Vibrant natural colors, sharp realistic details, authentic editorial photo. Key landmark centered so works also cropped to square. Full bleed, no typography, no graphics, no watermark.
+
+## Additional destination photography
+
+The homepage combines the five original illustrations above with ten photographs from Wikimedia Commons. See [photo credits and individual licences](public/images/postcards/credits.txt) for authors, file pages, adaptations and licence links. The same list is available from the app footer.
+
+| Destination | Photographs |
+| --- | --- |
+| Hyderabad | Golconda Fort and Chowmahalla Palace |
+| Vijayawada | Kanaka Durga Temple and Undavalli Caves |
+| Visakhapatnam | Rushikonda Beach and Kailasagiri |
+| Bengaluru | Cubbon Park and Bengaluru Palace |
+| Goa | Fort Aguada and the Basilica of Bom Jesus |

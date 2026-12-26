@@ -103,7 +103,7 @@ const topics = [
   ],
   [
     'Estimates and limitations',
-    'The illustrations are AI-generated. Coordinates, travel times, fees, accommodation and access charges are approximate or simulated. Routes ignore live traffic, exact roads, opening hours and seasonal closures. Check local details before travelling.',
+    'The five cover illustrations are AI-generated. The additional photographs are credited in the footer. Coordinates, travel times, fees, accommodation and access charges are approximate or simulated. Routes ignore live traffic, exact roads, opening hours and seasonal closures. Check local details before travelling.',
   ],
   [
     'Future scope',

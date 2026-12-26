@@ -5,13 +5,13 @@ import { Bookmark, Menu, Moon, Sun, X, LoaderCircle } from 'lucide-react'
 import { cities, destinations, type City } from './ai/graph'
 import { plan, validate, paces, type Leg, type Trip } from './ai/planner'
 import { defaults, type Generate } from './common'
-import Home from './pages/Home'
+import './style.css'
 import Planner from './pages/Planner'
 import Comparison from './pages/Comparison'
 import { About, Saved } from './pages/More'
 import '@fontsource-variable/inter'
 import '@fontsource-variable/plus-jakarta-sans'
-import './style.css'
+const Home = lazy(() => import('./pages/Home'))
 const Dashboard = lazy(() => import('./pages/Dashboard'))
 const key = 'tripmind.trips.v1'
 function readTrips() {
@@ -184,11 +184,16 @@ function App() {
   )
   return (
     <MotionConfig reducedMotion="user">
-      <header>
+      <header className={active === 'home' ? 'story-header' : undefined}>
         <div
           className="wrap topbar"
           onClick={(e) => {
-            if ((e.target as Element).closest('a')) showMenu(false)
+            const link = (e.target as Element).closest('a')
+            if (link) showMenu(false)
+            if (link?.hash === '#home' && active === 'home') {
+              e.preventDefault()
+              window.scrollTo(0, 0)
+            }
           }}
         >
           <Brand />
@@ -238,11 +243,22 @@ function App() {
       )}
       <motion.main
         key={hash}
-        initial={{ opacity: 0.3 }}
-        animate={{ opacity: 1 }}
+        initial={active === 'home' ? false : { opacity: 0.3, y: 8 }}
+        animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.22 }}
       >
-        <Suspense fallback={loader}>
+        <Suspense
+          fallback={
+            active === 'home' ? (
+              <div className="travel-loader" role="status">
+                <img src="/mark.svg" alt="" width="46" />
+                TripMind AI
+              </div>
+            ) : (
+              loader
+            )
+          }
+        >
           {page === 'plan' || page === 'edit' ? (
             <Planner
               initial={page === 'edit' && current ? current.settings : defaults(city)}
@@ -282,9 +298,12 @@ function App() {
           )}
         </Suspense>
       </motion.main>
-      <footer>
+      <footer className={active === 'home' ? 'story-footer' : undefined}>
         <div className="wrap flex justify-between items-center flex-wrap gap-3">
           <Brand />
+          <a href="/images/postcards/credits.txt" target="_blank" rel="noreferrer">
+            Photo credits
+          </a>
           <a href="#about">Educational simulation · Costs and routes are estimates</a>
         </div>
       </footer>

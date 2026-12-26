@@ -41,11 +41,17 @@ Use the Vite URL instead of opening the HTML file directly. Browser storage belo
 
 ## Three-minute viva walkthrough
 
-1. Select **Goa**. Choose Panjim Bus Stand, ₹10,000, three days, Beaches and Nature, and Balanced pace. Generate the itinerary.
+1. Open **Destinations** on the homepage and choose **Goa**. Choose Panjim Bus Stand, ₹10,000, three days, Beaches and Nature, and Balanced pace. Generate the itinerary.
 2. Switch days. Read **Why this stop?** for a matched interest and an extra stop. Show how every sightseeing day starts at 9 AM, includes travel and ends back at the base. Pick **Show leg** and select a graph node to inspect its direct neighbours.
 3. Open **Compare this leg**. For a longer example, open **AI Comparison** from the header and use Hyderabad Deccan Station to Shilparamam. Click **Visualize search**, pause and step forward. Point out the equal shortest distances and compare the explored nodes. Times vary by run.
 4. Use Back until the itinerary opens. Show the expenses chart and choose **Print / PDF**. Save the trip in the app, then regenerate it. Reopen the original in **Saved Trips**. Deletion asks for confirmation.
 5. Edit the trip and enter ₹100. Show how the planner explains the minimum cost for essentials and one feasible outing.
+
+## Interactive homepage
+
+Choose **Start Planning** or **Trip Planner** at any time to skip the introduction. Use **Destinations** to jump to the explorer. The progress bar has five scene controls. On a keyboard, focus a city, use the up and down arrows, Home or End to change the selection, and press Enter to plan. On touchscreens, tap an inactive city to preview it, then tap its name or the planning link to open the planner. The closing button uses the current destination.
+
+The homepage loads separately from the planner. One GSAP ScrollTrigger pins the stage and maps native scroll progress to CSS 3D transforms on the same 15 cards. The cards move from a scattered layout through a rotating ring, a tilted mosaic and a destination stack. The selected card expands to fill the screen. Reduced motion disables idle drift and mouse parallax, limits rotation and follows scroll directly. The homepage uses a cinematic dark background in both themes. The functional pages use the selected light or dark theme.
 
 ## Saving and printing an itinerary
 
@@ -55,7 +61,7 @@ Use the Vite URL instead of opening the HTML file directly. Browser storage belo
 
 | Layer | Technology and role |
 | --- | --- |
-| UI | React, TypeScript, Tailwind CSS, Lucide React, Framer Motion |
+| UI | React, TypeScript, Tailwind CSS, Lucide React, Framer Motion, GSAP and ScrollTrigger |
 | Views | Recharts expense chart and an interactive SVG node-link diagram |
 | Logic | Pure TypeScript graph construction, search and planning modules |
 | Data | Local JSON for travel information and LocalStorage for saved trips and theme |
@@ -78,6 +84,7 @@ Local JSON ──► weighted graph ─────────► A* ──┘
 | [main.tsx](src/main.tsx) | Hash navigation, theme, draft and saved trip state |
 | [pages](src/pages/) | Home, planner, itinerary, comparison, saved trips and project explanation |
 | [TripPrint.tsx](src/components/TripPrint.tsx) | Print-only itinerary for all days, using the same trip and explanations as the dashboard |
+| [Homepage animation](src/story/animate.ts) | Pose interpolation, depth, scroll progress, pointer movement and cleanup |
 | [Network.tsx](src/components/Network.tsx) | Shared interactive graph for the itinerary and comparison |
 | [ai.test.mjs](tests/ai.test.mjs) | Independent shortest-path checks and schedule invariants |
 
@@ -167,7 +174,7 @@ Use **Saved Trips** to reopen a saved itinerary after refreshing, then check Edi
 - The model has no explicit meal breaks or opening windows. Add verified time windows, transit schedules and rest requirements in a future version.
 - Greedy planning is fast and explainable but can miss a better combination. Compare it with backtracking, dynamic programming or a local route improvement method in a larger project.
 - Saved trips remain in one browser profile. Clearing site data deletes them. Unsaved drafts last only in the active app session. A future export feature could move trips between devices.
-- The travel images are AI-generated illustrations. See [artwork prompts and file paths](ARTWORK.md).
+- The five cover images are AI-generated illustrations. The ten additional photographs are locally bundled with [credits and licences](public/images/postcards/credits.txt). See [artwork notes](ARTWORK.md).
 
 ## Important viva questions and answers
 
