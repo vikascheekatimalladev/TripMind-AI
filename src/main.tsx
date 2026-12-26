@@ -3,7 +3,10 @@ import { createRoot } from 'react-dom/client'
 import { motion, MotionConfig } from 'framer-motion'
 import { Bookmark, Menu, Moon, Sun, X, LoaderCircle } from 'lucide-react'
 import type { Trip } from './ai/planner'
+import { editionUrl } from './edition'
 import './style.css'
+
+const otherEdition = editionUrl(import.meta.env.VITE_LITE_URL, new URL(location.href), 'Lite')
 const Workspace = lazy(() => import('./Workspace'))
 import '@fontsource-variable/inter'
 import '@fontsource-variable/plus-jakarta-sans'
@@ -140,6 +143,11 @@ function App() {
       <footer className={active === 'home' ? 'story-footer' : undefined}>
         <div className="wrap flex justify-between items-center flex-wrap gap-3">
           <Brand />
+          {otherEdition && (
+            <a href={otherEdition} target="_blank" rel="noopener noreferrer">
+              Switch to Lite Edition
+            </a>
+          )}
           <a href="/images/postcards/credits.txt" target="_blank" rel="noreferrer">
             Photo credits
           </a>

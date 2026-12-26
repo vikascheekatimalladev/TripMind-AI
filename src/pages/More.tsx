@@ -23,7 +23,10 @@ export function Saved({
   return (
     <div className="wrap page">
       <h1>Saved trips</h1>
-      <p className="muted mt-2 mb-8">Your itineraries are stored in this browser on this device.</p>
+      <p className="muted mt-2 mb-8 max-w-2xl">
+        Saved trips stay in this browser on this site. If the other edition uses a different domain
+        or port, choose Export JSON here, then Import JSON in Saved Trips there.
+      </p>
       <label className="btn w-fit cursor-pointer mb-5 focus-within:outline">
         Import JSON
         <input

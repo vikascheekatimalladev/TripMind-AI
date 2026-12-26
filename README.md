@@ -1,4 +1,6 @@
-# TripMind AI – Intelligent Travel Planning and Route Optimization System
+# TripMind AI Cinematic
+
+**Intelligent Travel Planning and Route Optimization System** · `main` branch
 
 A Fundamentals of Artificial Intelligence mini-project built with React and TypeScript. All search, scheduling and storage happen in the browser. The application requires no API key, sign-in, database or backend.
 
@@ -38,6 +40,16 @@ Open the local address printed by Vite, usually `http://localhost:5173`. For a s
 | `npm run preview` | Serve the built bundle, usually on port 4173 |
 
 Use the Vite URL instead of opening the HTML file directly. Browser storage belongs to the origin, so development and preview URLs have separate saved trips. To run from a source ZIP, extract it before running the installation commands.
+
+## Editions and configuration
+
+**Cinematic** (`main`) has a scroll-driven photographic introduction. **Lite** (`lite`) has a photo hero and searchable grid. Both use the same 25 destinations, 250 attractions, planner, algorithms, travel tools and JSON trip format.
+
+For local comparison, run the same commands in separate checkouts. Cinematic defaults to port 5173 for development and 4173 for preview. Lite uses 5174 and 4174. Use the same hostname for both, for example `127.0.0.1`. Run both servers to use the footer switches locally. The switch opens a new tab to keep the original draft available.
+
+Before a public build, set the other edition’s absolute HTTPS address in the build environment or copy [.env.example](.env.example) to `.env.local` and fill it in. Cinematic reads `VITE_LITE_URL` and Lite reads `VITE_CINEMATIC_URL`. Restart Vite or rebuild after changing values. Vite embeds these public values in JavaScript. Never include credentials. Outside loopback hosts, an unset or invalid target hides the switch. Serve each build at its own site root.
+
+**Transferring trips.** Browser localStorage is scoped to the origin (scheme, host and port). Trips do not automatically move across domains, ports, devices or browser profiles. Select **Export JSON** for each trip, switch editions, then use **Saved Trips → Import JSON**. This creates an independent copy. No trip data travels in the switch URL.
 
 ## Three-minute viva walkthrough
 

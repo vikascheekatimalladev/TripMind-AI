@@ -1,5 +1,33 @@
-node_modules
-dist
+# Dependencies, generated assets and local test output
+node_modules/
+dist/
+.vite/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.zip
+*.log
+tmp/
+temp/
+*.tmp
+*.bak
+*.swp
 .DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local configuration and credentials
 *.local
-TripMind-AI.zip
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+secrets/
