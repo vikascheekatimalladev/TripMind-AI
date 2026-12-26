@@ -57,7 +57,7 @@ export default function Explore({
     <div className="wrap page">
       <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
         <div>
-          <p className="accent font-semibold text-sm mb-2">India · 25 destinations</p>
+          <p className="accent font-semibold text-sm mb-2">India · {cities.length} destinations</p>
           <h1>{find ? 'Find my destination' : 'Explore destinations'}</h1>
         </div>
         <a className="btn primary" href={find ? '#explore' : '#find'}>
@@ -319,7 +319,7 @@ export default function Explore({
                   </>
                 ) : null}
                 <details>
-                  <summary>10 attractions</summary>
+                  <summary>{d.attractions.length} attractions</summary>
                   <ul className="text-sm">
                     {d.attractions.map((a) => (
                       <li className="line-top mt-3" key={a.name}>

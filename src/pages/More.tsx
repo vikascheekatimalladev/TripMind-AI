@@ -1,3 +1,4 @@
+import { cities, destinations } from '../ai/graph'
 import { exportTrip, restore } from '../ai/storage'
 import { newId } from '../ai/planner'
 import { useState } from 'react'
@@ -153,7 +154,7 @@ const topics = [
   ],
   [
     'Knowledge representation',
-    'Local JSON describes 25 destinations, 250 attractions and 75 starting points. Each graph uses a base and ten attractions as nodes. Neighbouring locations have undirected edges weighted in kilometres. The simulated roads are 1.25 times great-circle distance, rounded up to 0.01 km.',
+    `Local JSON describes ${cities.length} destinations, ${cities.reduce((s, c) => s + destinations[c].attractions.length, 0)} attractions and ${cities.reduce((s, c) => s + destinations[c].starts.length, 0)} starting points. Each graph uses a base and local attractions as nodes. Neighbouring locations have undirected edges weighted in kilometres. The simulated roads are 1.25 times great-circle distance, rounded up to 0.01 km.`,
   ],
   [
     'Matching destinations',

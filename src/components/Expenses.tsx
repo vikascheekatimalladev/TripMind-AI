@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Trash2 } from 'lucide-react'
-import { count, rates, transferCost, type Rates } from '../ai/options'
+import { count, rates, transferCost, unitCount, type Rates } from '../ai/options'
 import { accounts, categories } from '../ai/expenses'
 import { orderOf, recalculate } from '../ai/planner'
 import { money } from '../common'
@@ -23,8 +23,10 @@ export default function Expenses({ trip, update }: Tools) {
       <h3>Trip expenses</h3>
       <p className="muted">
         {n} {n === 1 ? 'traveller' : 'travellers'} ·{' '}
-        {p.days === 1 ? 'Day trip' : Math.ceil(n / 2) + ' rooms per night'} ·{' '}
-        {p.transport ?? 'Local cab'} · {money(transferCost(p))} in return fares
+        {p.days === 1
+          ? 'Day trip'
+          : unitCount(p) + (p.perBed ? ' beds per night' : ' rooms per night')}{' '}
+        · {p.transport ?? 'Local cab'} · {money(transferCost(p))} in return fares
       </p>
       <div className="expense-grid">
         <strong>Group</strong>
@@ -61,9 +63,12 @@ export default function Expenses({ trip, update }: Tools) {
           key={JSON.stringify(p.rates)}
           onSubmit={(e) => {
             e.preventDefault()
-            const next = Object.fromEntries(
-              [...new FormData(e.currentTarget)].map(([k, v]) => [k, Number(v)]),
-            )
+            const next = {
+              ...p.rates,
+              ...Object.fromEntries(
+                [...new FormData(e.currentTarget)].map(([k, v]) => [k, Number(v)]),
+              ),
+            }
             try {
               update(recalculate(trip, orderOf(trip), { ...p, rates: next }))
               warn('Estimates updated.')
@@ -72,22 +77,30 @@ export default function Expenses({ trip, update }: Tools) {
             }
           }}
         >
-          {(Object.keys(labels) as (keyof Rates)[]).map((k) => (
-            <label key={k}>
-              {labels[k]}
-              <input
-                type="number"
-                min={0}
-                max={1000000}
-                name={k}
-                defaultValue={rates(p)[k]}
-                required
-              />
-            </label>
-          ))}
+          {(Object.keys(labels) as (keyof Rates)[])
+            .filter(
+              (k) =>
+                !(
+                  (k === 'room' && p.stayTotal !== undefined) ||
+                  (k === 'transfer' && p.roundTrip !== undefined)
+                ),
+            )
+            .map((k) => (
+              <label key={k}>
+                {k === 'room' && p.perBed ? 'Bed / night (₹)' : labels[k]}
+                <input
+                  type="number"
+                  min={0}
+                  max={1000000}
+                  name={k}
+                  defaultValue={rates(p)[k]}
+                  required
+                />
+              </label>
+            ))}
           <p className="muted">
-            The ride rate applies per vehicle or transit passenger. Per-stop access costs still
-            apply.
+            Booked totals can be changed in Recommended stays and Getting there. The ride rate
+            applies per vehicle or transit passenger. Per-stop access costs still apply.
           </p>
           <button className="btn">Update estimates</button>
           {error && (

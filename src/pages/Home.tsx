@@ -1,6 +1,15 @@
 import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, ArrowRight, Globe2, MoveRight, MapPin } from 'lucide-react'
-import { cards, stories } from '../story/cards'
+import {
+  ChevronLeft,
+  ChevronRight,
+  ArrowDown,
+  ArrowUpRight,
+  ArrowRight,
+  Globe2,
+  MoveRight,
+  MapPin,
+} from 'lucide-react'
+import { collection, collections, totalCities, totalAttractions } from '../story/cards'
 import { animateStory, type StoryControls } from '../story/animate'
 import '../story/story.css'
 
@@ -17,6 +26,10 @@ export default function Home() {
   const root = useRef<HTMLDivElement>(null)
   const controls = useRef<StoryControls | null>(null)
   const [active, choose] = useState(0)
+  const [group, browse] = useState(0)
+  const { cards, stories } = collection(group)
+  const switchGroup = (delta: number) =>
+    browse((g) => (g + delta + collections.length) % collections.length)
   const { city, count, text } = stories[active]
   const touched = useRef(false)
   useLayoutEffect(() => {
@@ -60,7 +73,7 @@ export default function Home() {
         </div>
         <div className="sky" aria-hidden="true">
           {cards.map(({ src, city }, i) => (
-            <a key={src} className="postcard" href={'#plan/' + city} tabIndex={-1} data-city={city}>
+            <a key={i} className="postcard" href={'#plan/' + city} tabIndex={-1} data-city={city}>
               <img
                 src={src}
                 alt=""
@@ -85,8 +98,10 @@ export default function Home() {
           </a>
         </div>
         <div className="scene orbit-type" inert>
-          <p className="kicker">Explore India</p>
-          <h2>Five destinations</h2>
+          <p className="kicker">Explore India · {totalAttractions} attractions</p>
+          <h2>
+            {totalCities} destinations. <em>Endless adventures.</em>
+          </h2>
         </div>
         <div className="scene mosaic-type" inert>
           <h2>
@@ -107,7 +122,20 @@ export default function Home() {
         </div>
         <section className="scene explorer" inert aria-label="Destination explorer">
           <div className="city-list">
-            <p className="kicker">Choose a destination</p>
+            <div className="collection-bar">
+              <div className="collection-picker">
+                <button aria-label="Previous collection" onClick={() => switchGroup(-1)}>
+                  <ChevronLeft size={17} />
+                </button>
+                <span aria-live="polite">{collections[group].name}</span>
+                <button aria-label="Next collection" onClick={() => switchGroup(1)}>
+                  <ChevronRight size={17} />
+                </button>
+              </div>
+              <a className="all-places" href="#explore">
+                Explore all {totalCities} destinations <ArrowUpRight size={15} />
+              </a>
+            </div>
             <div
               className="city-links"
               onKeyDown={(e) => {

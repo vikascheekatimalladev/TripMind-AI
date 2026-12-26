@@ -1,0 +1,752 @@
+{
+  "Hyderabad": {
+    "areas": [
+      {
+        "name": "Nampally",
+        "kind": "hub",
+        "anchor": "Hyderabad Deccan Station",
+        "lat": 17.3924,
+        "lon": 78.4675
+      },
+      {
+        "name": "Secunderabad",
+        "kind": "hub",
+        "anchor": "Secunderabad Junction",
+        "lat": 17.4344,
+        "lon": 78.5013
+      },
+      {
+        "name": "HITEC City",
+        "kind": "urban",
+        "anchor": "HITEC City",
+        "lat": 17.4435,
+        "lon": 78.3772
+      }
+    ],
+    "routes": "Metro, buses and autos",
+    "food": "Hyderabadi biryani, double ka meetha",
+    "dining": "Old City and Banjara Hills",
+    "tip": "Keep the Old City sights together to reduce cross-town trips.",
+    "site": "https://tourism.telangana.gov.in/"
+  },
+  "Vijayawada": {
+    "areas": [
+      {
+        "name": "Railway Station Road",
+        "kind": "hub",
+        "anchor": "Vijayawada Junction",
+        "lat": 16.5186,
+        "lon": 80.6199
+      },
+      {
+        "name": "Benz Circle",
+        "kind": "urban",
+        "anchor": "Benz Circle",
+        "lat": 16.4978,
+        "lon": 80.6548
+      },
+      {
+        "name": "Krishnalanka bus stand area",
+        "kind": "hub",
+        "anchor": "Pandit Nehru Bus Station",
+        "lat": 16.5075,
+        "lon": 80.6136
+      }
+    ],
+    "routes": "City buses, autos and cabs",
+    "food": "Pesarattu, Andhra meals",
+    "dining": "Benz Circle and Besant Road",
+    "tip": "Combine the barrage and riverfront in one outing.",
+    "site": "https://tourism.ap.gov.in/"
+  },
+  "Visakhapatnam": {
+    "areas": [
+      {
+        "name": "Station Road",
+        "kind": "hub",
+        "anchor": "Visakhapatnam Junction",
+        "lat": 17.7214,
+        "lon": 83.2897
+      },
+      {
+        "name": "Dwaraka Nagar",
+        "kind": "urban",
+        "anchor": "RTC Complex",
+        "lat": 17.7231,
+        "lon": 83.3078
+      },
+      {
+        "name": "MVP Colony",
+        "kind": "local",
+        "anchor": "MVP Colony",
+        "lat": 17.7415,
+        "lon": 83.336
+      }
+    ],
+    "routes": "City buses, autos and taxis",
+    "food": "Prawn curry, punugulu",
+    "dining": "MVP Colony and Jagadamba Junction",
+    "tip": "Set aside a separate outing for the Araku side of the district.",
+    "site": "https://tourism.ap.gov.in/"
+  },
+  "Bengaluru": {
+    "areas": [
+      {
+        "name": "Majestic",
+        "kind": "hub",
+        "anchor": "Majestic Station",
+        "lat": 12.977,
+        "lon": 77.572
+      },
+      {
+        "name": "MG Road",
+        "kind": "urban",
+        "anchor": "MG Road Metro",
+        "lat": 12.9756,
+        "lon": 77.6066
+      },
+      {
+        "name": "Koramangala",
+        "kind": "local",
+        "anchor": "Koramangala",
+        "lat": 12.9352,
+        "lon": 77.6245
+      }
+    ],
+    "routes": "Namma Metro, buses and autos",
+    "food": "Bisi bele bath, masala dosa",
+    "dining": "Basavanagudi and Indiranagar",
+    "tip": "Group sights by metro corridor and allow time for traffic.",
+    "site": "https://karnatakatourism.org/"
+  },
+  "Goa": {
+    "areas": [
+      {
+        "name": "Panaji",
+        "kind": "urban",
+        "anchor": "Panjim Bus Stand",
+        "lat": 15.4985,
+        "lon": 73.8345
+      },
+      {
+        "name": "Mapusa",
+        "kind": "hub",
+        "anchor": "Mapusa Bus Stand",
+        "lat": 15.59,
+        "lon": 73.812
+      },
+      {
+        "name": "Margao",
+        "kind": "hub",
+        "anchor": "Madgaon Junction",
+        "lat": 15.267,
+        "lon": 73.9706
+      }
+    ],
+    "routes": "Local buses, taxis and hired cars",
+    "food": "Goan fish curry, bebinca",
+    "dining": "Fontainhas and Margao",
+    "tip": "Choose a base on the same side of Goa as most of your beaches.",
+    "site": "https://goa-tourism.com/"
+  },
+  "Chennai": {
+    "areas": [
+      {
+        "name": "Central station area",
+        "kind": "hub",
+        "anchor": "Chennai Central",
+        "lat": 13.0827,
+        "lon": 80.2755
+      },
+      {
+        "name": "Egmore",
+        "kind": "urban",
+        "anchor": "Chennai Egmore",
+        "lat": 13.0778,
+        "lon": 80.2611
+      },
+      {
+        "name": "Koyambedu",
+        "kind": "hub",
+        "anchor": "Koyambedu bus terminus",
+        "lat": 13.0694,
+        "lon": 80.2058
+      }
+    ],
+    "routes": "Metro, suburban trains and autos",
+    "food": "Pongal, filter coffee",
+    "dining": "Mylapore and T Nagar",
+    "tip": "Pair Mylapore with the nearby seafront.",
+    "site": "https://www.incredibleindia.gov.in/en"
+  },
+  "Kochi": {
+    "areas": [
+      {
+        "name": "Ernakulam South",
+        "kind": "hub",
+        "anchor": "Ernakulam Junction",
+        "lat": 9.969542,
+        "lon": 76.290672
+      },
+      {
+        "name": "Fort Kochi",
+        "kind": "heritage",
+        "anchor": "Fort Kochi bus stand",
+        "lat": 9.968012,
+        "lon": 76.244676
+      },
+      {
+        "name": "Vyttila",
+        "kind": "urban",
+        "anchor": "Vyttila Mobility Hub",
+        "lat": 9.969,
+        "lon": 76.321
+      }
+    ],
+    "routes": "Metro, ferries, buses and autos",
+    "food": "Appam with stew, Kerala fish curry",
+    "dining": "Fort Kochi and Mattancherry",
+    "tip": "Check the last ferry before planning a late return.",
+    "site": "https://www.keralatourism.org/"
+  },
+  "Munnar": {
+    "areas": [
+      {
+        "name": "Munnar town",
+        "kind": "hub",
+        "anchor": "Munnar bus stand",
+        "lat": 10.086247,
+        "lon": 77.061035
+      },
+      {
+        "name": "Old Munnar",
+        "kind": "local",
+        "anchor": "Old Munnar",
+        "lat": 10.076,
+        "lon": 77.061
+      },
+      {
+        "name": "Anachal",
+        "kind": "retreat",
+        "anchor": "Anachal",
+        "lat": 10.026,
+        "lon": 77.048
+      }
+    ],
+    "routes": "Buses, autos and hired jeeps",
+    "food": "Puttu with kadala curry, appam",
+    "dining": "Town centre and Old Munnar",
+    "tip": "Plan one valley at a time. Mountain road journeys may take much longer than the graph suggests.",
+    "site": "https://www.keralatourism.org/"
+  },
+  "Ooty": {
+    "areas": [
+      {
+        "name": "Station Road",
+        "kind": "hub",
+        "anchor": "Udhagamandalam Station",
+        "lat": 11.4053,
+        "lon": 76.6962
+      },
+      {
+        "name": "Ooty Lake area",
+        "kind": "retreat",
+        "anchor": "Ooty Lake Boat House",
+        "lat": 11.406723,
+        "lon": 76.688384
+      },
+      {
+        "name": "Charing Cross",
+        "kind": "urban",
+        "anchor": "Charing Cross",
+        "lat": 11.4112,
+        "lon": 76.707
+      }
+    ],
+    "routes": "Buses, autos and taxis",
+    "food": "Varkey biscuits, homemade chocolate",
+    "dining": "Charing Cross and Commercial Road",
+    "tip": "Check mountain railway reservations separately.",
+    "site": "https://www.incredibleindia.gov.in/en"
+  },
+  "Mysuru": {
+    "areas": [
+      {
+        "name": "Railway station area",
+        "kind": "hub",
+        "anchor": "Mysuru Junction",
+        "lat": 12.318946,
+        "lon": 76.646013
+      },
+      {
+        "name": "Suburban bus stand area",
+        "kind": "urban",
+        "anchor": "Suburban bus stand",
+        "lat": 12.312565,
+        "lon": 76.658483
+      },
+      {
+        "name": "Palace district",
+        "kind": "heritage",
+        "anchor": "City bus stand",
+        "lat": 12.307768,
+        "lon": 76.653399
+      }
+    ],
+    "routes": "City buses, autos and cabs",
+    "food": "Mysore pak, Mysore masala dosa",
+    "dining": "Devaraja Market and Gokulam",
+    "tip": "Check palace illumination dates before planning an evening visit.",
+    "site": "https://karnatakatourism.org/"
+  },
+  "Hampi": {
+    "areas": [
+      {
+        "name": "Hampi Bazaar area",
+        "kind": "heritage",
+        "anchor": "Hampi bus stand",
+        "lat": 15.3349,
+        "lon": 76.462
+      },
+      {
+        "name": "Kamalapura",
+        "kind": "retreat",
+        "anchor": "Kamalapura",
+        "lat": 15.312,
+        "lon": 76.476
+      },
+      {
+        "name": "Hosapete station area",
+        "kind": "hub",
+        "anchor": "Hosapete Junction",
+        "lat": 15.268,
+        "lon": 76.387
+      }
+    ],
+    "routes": "Autos, buses and hired bicycles",
+    "food": "Jolada rotti, South Indian thali",
+    "dining": "Kamalapura and Hosapete",
+    "tip": "Check lodging restrictions near protected monuments and confirm the exact address.",
+    "site": "https://karnatakatourism.org/"
+  },
+  "Tirupati": {
+    "areas": [
+      {
+        "name": "Station Road",
+        "kind": "hub",
+        "anchor": "Tirupati Station",
+        "lat": 13.627785,
+        "lon": 79.419483
+      },
+      {
+        "name": "Central bus station area",
+        "kind": "urban",
+        "anchor": "Central bus station",
+        "lat": 13.629,
+        "lon": 79.427
+      },
+      {
+        "name": "Alipiri",
+        "kind": "local",
+        "anchor": "Alipiri",
+        "lat": 13.652,
+        "lon": 79.406
+      }
+    ],
+    "routes": "Buses, autos and taxis",
+    "food": "Tirupati laddu, pulihora",
+    "dining": "Tirupati town and the station area",
+    "tip": "Arrange temple entry separately. Queue time can exceed the visit estimate.",
+    "site": "https://tourism.ap.gov.in/"
+  },
+  "Pondicherry": {
+    "areas": [
+      {
+        "name": "South Boulevard",
+        "kind": "hub",
+        "anchor": "Puducherry Station",
+        "lat": 11.92503,
+        "lon": 79.828157
+      },
+      {
+        "name": "Lawspet",
+        "kind": "local",
+        "anchor": "Puducherry Airport",
+        "lat": 11.965833,
+        "lon": 79.812778
+      },
+      {
+        "name": "Nellithope",
+        "kind": "urban",
+        "anchor": "New bus stand",
+        "lat": 11.933,
+        "lon": 79.814
+      }
+    ],
+    "routes": "Autos, local buses and rental cycles",
+    "food": "Crepes, Tamil seafood curry",
+    "dining": "White Town and Mission Street",
+    "tip": "Explore adjacent streets on foot where practical.",
+    "site": "https://www.incredibleindia.gov.in/en"
+  },
+  "Delhi": {
+    "areas": [
+      {
+        "name": "Paharganj",
+        "kind": "hub",
+        "anchor": "New Delhi Station",
+        "lat": 28.642,
+        "lon": 77.219
+      },
+      {
+        "name": "Kashmere Gate",
+        "kind": "hub",
+        "anchor": "Kashmere Gate",
+        "lat": 28.667,
+        "lon": 77.228
+      },
+      {
+        "name": "Connaught Place",
+        "kind": "urban",
+        "anchor": "Rajiv Chowk",
+        "lat": 28.632,
+        "lon": 77.219
+      }
+    ],
+    "routes": "Metro, buses and autos",
+    "food": "Chole bhature, parathas",
+    "dining": "Chandni Chowk and Connaught Place",
+    "tip": "Check museum closure days and the closest metro exits.",
+    "site": "https://delhitourism.gov.in/"
+  },
+  "Agra": {
+    "areas": [
+      {
+        "name": "Agra Cantt",
+        "kind": "hub",
+        "anchor": "Agra Cantonment",
+        "lat": 27.157,
+        "lon": 77.99
+      },
+      {
+        "name": "Agra Fort area",
+        "kind": "heritage",
+        "anchor": "Agra Fort Station",
+        "lat": 27.179,
+        "lon": 78.017
+      },
+      {
+        "name": "Taj East Gate",
+        "kind": "urban",
+        "anchor": "Taj East Gate area",
+        "lat": 27.164,
+        "lon": 78.042
+      }
+    ],
+    "routes": "Metro, autos and taxis",
+    "food": "Petha, bedai with aloo",
+    "dining": "Sadar Bazaar and Taj Ganj",
+    "tip": "Check monument access and gate rules before choosing a nearby stay.",
+    "site": "https://uptourism.gov.in/"
+  },
+  "Manali": {
+    "areas": [
+      {
+        "name": "Manali town",
+        "kind": "hub",
+        "anchor": "Manali bus stand",
+        "lat": 32.242,
+        "lon": 77.189
+      },
+      {
+        "name": "Old Manali",
+        "kind": "heritage",
+        "anchor": "Old Manali bridge",
+        "lat": 32.253,
+        "lon": 77.178
+      },
+      {
+        "name": "Aleo",
+        "kind": "retreat",
+        "anchor": "Aleo",
+        "lat": 32.23,
+        "lon": 77.19
+      }
+    ],
+    "routes": "Local buses, autos and taxis",
+    "food": "Siddu, trout",
+    "dining": "Old Manali and Mall Road",
+    "tip": "Check seasonal road access for excursions beyond town.",
+    "site": "https://himachaltourism.gov.in/"
+  },
+  "Shimla": {
+    "areas": [
+      {
+        "name": "Tutikandi",
+        "kind": "hub",
+        "anchor": "New ISBT",
+        "lat": 31.09814,
+        "lon": 77.15081
+      },
+      {
+        "name": "Old bus stand area",
+        "kind": "local",
+        "anchor": "Old ISBT",
+        "lat": 31.10376,
+        "lon": 77.16862
+      },
+      {
+        "name": "Station Road",
+        "kind": "heritage",
+        "anchor": "Shimla Station",
+        "lat": 31.102794,
+        "lon": 77.159932
+      }
+    ],
+    "routes": "City buses, taxis and pedestrian lanes",
+    "food": "Madra, siddu",
+    "dining": "Lower Bazaar and Mall Road",
+    "tip": "Confirm the final walk from the taxi drop-off to the property.",
+    "site": "https://himachaltourism.gov.in/"
+  },
+  "Rishikesh": {
+    "areas": [
+      {
+        "name": "ISBT area",
+        "kind": "hub",
+        "anchor": "Rishikesh ISBT",
+        "lat": 30.11288,
+        "lon": 78.29574
+      },
+      {
+        "name": "Tapovan",
+        "kind": "retreat",
+        "anchor": "Tapovan",
+        "lat": 30.131,
+        "lon": 78.32
+      },
+      {
+        "name": "Yog Nagari station area",
+        "kind": "local",
+        "anchor": "Yog Nagari Station",
+        "lat": 30.106,
+        "lon": 78.28
+      }
+    ],
+    "routes": "Shared autos, buses and taxis",
+    "food": "Aloo puri, kachori",
+    "dining": "Tapovan and Swarg Ashram",
+    "tip": "Check which riverbank your stay is on and confirm bridge access.",
+    "site": "https://uttarakhandtourism.gov.in/"
+  },
+  "Varanasi": {
+    "areas": [
+      {
+        "name": "Manduadih",
+        "kind": "hub",
+        "anchor": "Banaras Station",
+        "lat": 25.300001,
+        "lon": 82.972079
+      },
+      {
+        "name": "Varanasi Cantt",
+        "kind": "urban",
+        "anchor": "Varanasi Junction",
+        "lat": 25.326486,
+        "lon": 82.985811
+      },
+      {
+        "name": "Assi Ghat area",
+        "kind": "heritage",
+        "anchor": "Assi Ghat",
+        "lat": 25.28865,
+        "lon": 83.00676
+      }
+    ],
+    "routes": "Autos, cycle rickshaws and boats",
+    "food": "Kachori sabzi, Banarasi chaat",
+    "dining": "Assi and Godowlia",
+    "tip": "Ask about luggage access in the narrow lanes near the ghats.",
+    "site": "https://uptourism.gov.in/"
+  },
+  "Ladakh": {
+    "areas": [
+      {
+        "name": "Leh airport area",
+        "kind": "local",
+        "anchor": "Leh Airport",
+        "lat": 34.135833,
+        "lon": 77.546389
+      },
+      {
+        "name": "Leh bus stand area",
+        "kind": "hub",
+        "anchor": "Leh bus terminal",
+        "lat": 34.15668,
+        "lon": 77.58332
+      },
+      {
+        "name": "Leh Main Bazaar",
+        "kind": "heritage",
+        "anchor": "Leh Main Gate",
+        "lat": 34.158233,
+        "lon": 77.585806
+      }
+    ],
+    "routes": "Local taxis and shared vehicles",
+    "food": "Thukpa, skyu",
+    "dining": "Leh Main Bazaar and Changspa",
+    "tip": "This catalogue focuses on Leh. Confirm current visitor requirements before longer excursions.",
+    "site": "https://leh.nic.in/"
+  },
+  "Mumbai": {
+    "areas": [
+      {
+        "name": "Fort near CSMT",
+        "kind": "heritage",
+        "anchor": "CSMT",
+        "lat": 18.94,
+        "lon": 72.835
+      },
+      {
+        "name": "Churchgate",
+        "kind": "urban",
+        "anchor": "Churchgate",
+        "lat": 18.935,
+        "lon": 72.827
+      },
+      {
+        "name": "Dadar",
+        "kind": "hub",
+        "anchor": "Dadar Station",
+        "lat": 19.018,
+        "lon": 72.843
+      }
+    ],
+    "routes": "Suburban trains, metro and taxis",
+    "food": "Vada pav, pav bhaji",
+    "dining": "Dadar and Colaba",
+    "tip": "Group South Mumbai visits together and allow time for suburban journeys.",
+    "site": "https://maharashtratourism.gov.in/"
+  },
+  "Jaipur": {
+    "areas": [
+      {
+        "name": "Station Road",
+        "kind": "hub",
+        "anchor": "Jaipur Junction",
+        "lat": 26.92,
+        "lon": 75.787
+      },
+      {
+        "name": "Sindhi Camp",
+        "kind": "local",
+        "anchor": "Sindhi Camp",
+        "lat": 26.923,
+        "lon": 75.798
+      },
+      {
+        "name": "Badi Chaupar",
+        "kind": "heritage",
+        "anchor": "Badi Chaupar",
+        "lat": 26.923,
+        "lon": 75.823
+      }
+    ],
+    "routes": "Metro, buses and autos",
+    "food": "Dal baati churma, pyaaz kachori",
+    "dining": "Johari Bazaar and MI Road",
+    "tip": "Combine the Amber area sights on the same day.",
+    "site": "https://www.incredibleindia.gov.in/en"
+  },
+  "Udaipur": {
+    "areas": [
+      {
+        "name": "Station Road",
+        "kind": "hub",
+        "anchor": "Udaipur City Station",
+        "lat": 24.567,
+        "lon": 73.7
+      },
+      {
+        "name": "Udaipole",
+        "kind": "urban",
+        "anchor": "Udaipole bus stand",
+        "lat": 24.573,
+        "lon": 73.701
+      },
+      {
+        "name": "Chandpole",
+        "kind": "heritage",
+        "anchor": "Chandpole",
+        "lat": 24.582,
+        "lon": 73.681
+      }
+    ],
+    "routes": "Autos, local buses and taxis",
+    "food": "Dal baati churma, gatte ki sabzi",
+    "dining": "Chandpole and Jagdish Chowk",
+    "tip": "Confirm vehicle access for a lakeside stay in the old city.",
+    "site": "https://www.incredibleindia.gov.in/en"
+  },
+  "Darjeeling": {
+    "areas": [
+      {
+        "name": "Station area",
+        "kind": "hub",
+        "anchor": "Darjeeling Station",
+        "lat": 27.041,
+        "lon": 88.263
+      },
+      {
+        "name": "Chowrasta",
+        "kind": "heritage",
+        "anchor": "Chowrasta",
+        "lat": 27.045,
+        "lon": 88.267
+      },
+      {
+        "name": "Ghum",
+        "kind": "retreat",
+        "anchor": "Ghum Station",
+        "lat": 27.009,
+        "lon": 88.253
+      }
+    ],
+    "routes": "Shared jeeps, taxis and walking",
+    "food": "Momos, thukpa",
+    "dining": "Chowrasta and Laden La Road",
+    "tip": "Ask about steps between the road and your accommodation.",
+    "site": "https://www.incredibleindia.gov.in/en"
+  },
+  "Shillong": {
+    "areas": [
+      {
+        "name": "Police Bazaar",
+        "kind": "urban",
+        "anchor": "Police Bazaar",
+        "lat": 25.578,
+        "lon": 91.883
+      },
+      {
+        "name": "Laitumkhrah",
+        "kind": "local",
+        "anchor": "Laitumkhrah",
+        "lat": 25.569,
+        "lon": 91.897
+      },
+      {
+        "name": "Barik Point",
+        "kind": "hub",
+        "anchor": "Barik Point",
+        "lat": 25.572,
+        "lon": 91.883
+      }
+    ],
+    "routes": "Shared taxis, local buses and cabs",
+    "food": "Jadoh, tungrymbai",
+    "dining": "Police Bazaar and Laitumkhrah",
+    "tip": "Allow extra road time for waterfall and lake excursions.",
+    "site": "https://www.meghalayatourism.in/"
+  }
+}

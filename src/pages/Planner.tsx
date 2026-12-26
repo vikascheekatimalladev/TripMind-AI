@@ -1,5 +1,15 @@
 import { Choice, Dates } from '../components/Fields'
-import { shift, rates, count, modes, rooms, transport, diets, transferCost } from '../ai/options'
+import {
+  unitCount,
+  shift,
+  rates,
+  count,
+  modes,
+  rooms,
+  transport,
+  diets,
+  transferCost,
+} from '../ai/options'
 import { useState } from 'react'
 import {
   Leaf,
@@ -53,6 +63,11 @@ export default function Planner({
       must: [],
       exclude: [],
       rates: undefined,
+      lodging: undefined,
+      stayTotal: undefined,
+      roundTrip: undefined,
+      perBed: undefined,
+      allocation: undefined,
       interests: interests.length ? interests : defaults(city).interests,
     })
   }
@@ -84,7 +99,15 @@ export default function Planner({
             </label>
             <label>
               Starting location
-              <select value={p.base} onChange={(e) => update({ base: +e.target.value })}>
+              <select
+                value={p.lodging ? -1 : p.base}
+                onChange={(e) => update({ base: +e.target.value, lodging: undefined })}
+              >
+                {p.lodging && (
+                  <option value={-1} disabled>
+                    {p.lodging.name}
+                  </option>
+                )}
                 {starts.map((s, i) => (
                   <option value={i} key={s.name}>
                     {s.name}
@@ -179,7 +202,7 @@ export default function Planner({
               onChange={(stay) => {
                 const custom = { ...p.rates }
                 delete custom.room
-                update({ stay, rates: custom })
+                update({ stay, rates: custom, stayTotal: undefined, perBed: undefined })
               }}
             />
             <Choice
@@ -202,6 +225,7 @@ export default function Planner({
                   update({
                     origin: (e.target.value || undefined) as City | undefined,
                     rates: custom,
+                    roundTrip: undefined,
                   })
                 }}
               >
@@ -341,6 +365,12 @@ export default function Planner({
           </div>
           <div className="p-6 space-y-4 text-sm">
             <h3>Estimated essentials</h3>
+            {(p.stayTotal !== undefined || p.roundTrip !== undefined) && (
+              <p className="notice">
+                Booked group totals are retained when dates or group size change. Review them in the
+                itinerary.
+              </p>
+            )}
             <p>Budget per traveller · {money(p.budget / Math.max(n, 1))}</p>
             <p className="flex justify-between">
               Return fares <strong>{money(transferCost(p))}</strong>
@@ -349,7 +379,7 @@ export default function Planner({
               Meals · {money(cost.meal)}/day each <strong>{money(Meals)}</strong>
             </p>
             <p className="flex justify-between">
-              Stay · {Math.ceil(n / 2)} room(s) <strong>{money(Stay)}</strong>
+              Stay · {unitCount(p)} {p.perBed ? 'bed(s)' : 'room(s)'} <strong>{money(Stay)}</strong>
             </p>
             <p className="flex justify-between line-top">
               For local travel &amp; entry{' '}

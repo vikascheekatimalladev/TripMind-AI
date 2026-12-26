@@ -17,9 +17,9 @@ export function distance(a: Point, b: Point) {
 }
 
 // Node 0 is the base. Attraction i has node ID i+1.
-export function makeGraph(city: City, base = 0): Graph {
+export function makeGraph(city: City, base = 0, lodging?: Point): Graph {
   const { starts, attractions } = data[city]
-  const points: Point[] = [starts[base], ...attractions]
+  const points: Point[] = [lodging ?? starts[base], ...attractions]
   const edges = points.map(() => new Map<number, number>())
   const connect = (a: number, b: number) => {
     const km = Math.ceil(distance(points[a], points[b]) * 1.25 * 100) / 100

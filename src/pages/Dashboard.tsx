@@ -2,6 +2,8 @@ import { lazy, Suspense, useMemo } from 'react'
 import { Editor, type Tools } from '../components/Editor'
 import { exportTrip } from '../ai/storage'
 import Expenses from '../components/Expenses'
+import { mapPoint } from '../ai/links'
+const TravelHelp = lazy(() => import('../components/TravelHelp'))
 const TravelKit = lazy(() => import('../components/TravelKit'))
 const GeoMap = lazy(() => import('../components/GeoMap'))
 import { ticket, count, shift } from '../ai/options'
@@ -86,16 +88,20 @@ export default function Dashboard({
   generate: Generate
 }) {
   const [stamping, stamp] = useState(false)
+  const [page, open] = useState('Itinerary')
   const [index, setIndex] = useState(0)
   const [segment, inspect] = useState(-1)
   const { city, base, budget, pace, interests } = trip.settings
-  const { attractions, starts } = destinations[city]
+  const { attractions } = destinations[city]
   const [geo, show] = useState(false)
   const change = (next: Trip) => {
     inspect(-1)
     update(next)
   }
-  const graph = useMemo(() => makeGraph(city, base), [city, base])
+  const graph = useMemo(
+    () => makeGraph(city, base, trip.settings.lodging),
+    [city, base, trip.settings.lodging],
+  )
   const day = trip.days[index]
   const path = useMemo(() => {
     const legs = [...day.visits.map((v) => v.leg), day.back]
@@ -197,137 +203,159 @@ export default function Dashboard({
             </div>
           ))}
         </div>
-        <div className="grid lg:grid-cols-[1.55fr_1fr] gap-6 items-start">
-          <section className="panel">
-            <div className="flex flex-wrap gap-2 mb-5">
-              {trip.days.map((_, i) => (
-                <button
-                  key={i}
-                  className="option"
-                  aria-pressed={i === index}
-                  onClick={() => {
-                    setIndex(i)
-                    inspect(-1)
-                  }}
-                >
-                  Day {i + 1}
-                </button>
-              ))}
-            </div>
-            {trip.settings.start && (
-              <p className="mb-3 accent">{shift(trip.settings.start, index)}</p>
-            )}
-            <Editor key={index} trip={trip} update={change} index={index} />
-            {!day.visits.length ? (
-              <p className="muted">
-                Free day. Adjust your budget or pace to try fitting in more visits.
-              </p>
-            ) : (
-              <>
-                <p className="muted text-sm mb-6">
-                  {day.visits.length} stops · {duration(day.minutes)} including travel ·{' '}
-                  {money(day.expense)} travel &amp; entry
+        <div role="group" aria-label="Itinerary tools" className="trip-tools">
+          {['Itinerary', 'Recommended stays', 'Getting there', 'Local guide'].map((name) => (
+            <button key={name} aria-pressed={page === name} onClick={() => open(name)}>
+              {name}
+            </button>
+          ))}
+        </div>
+        {page !== 'Itinerary' ? (
+          <Suspense fallback={<p role="status">Loading travel tools…</p>}>
+            <TravelHelp page={page} trip={trip} update={change} />
+          </Suspense>
+        ) : (
+          <div className="grid lg:grid-cols-[1.55fr_1fr] gap-6 items-start">
+            <section className="panel">
+              <div className="flex flex-wrap gap-2 mb-5">
+                {trip.days.map((_, i) => (
+                  <button
+                    key={i}
+                    className="option"
+                    aria-pressed={i === index}
+                    onClick={() => {
+                      setIndex(i)
+                      inspect(-1)
+                    }}
+                  >
+                    Day {i + 1}
+                  </button>
+                ))}
+              </div>
+              {trip.settings.start && (
+                <p className="mb-3 accent">{shift(trip.settings.start, index)}</p>
+              )}
+              <Editor key={index} trip={trip} update={change} index={index} />
+              {!day.visits.length ? (
+                <p className="muted">
+                  Free day. Adjust your budget or pace to try fitting in more visits.
                 </p>
-                <p className="flex items-center gap-2 font-semibold text-sm">
-                  <MapPin size={17} className="accent" />
-                  9:00 AM · {starts[base].name}
-                </p>
-                {day.visits.map(({ node, arrival, departure, leg }, i) => {
-                  const a = attractions[node - 1]
-                  return (
-                    <div key={node}>
-                      {legRow(leg, i)}
-                      <div className="flex items-start gap-3">
-                        <span className="number">{i + 1}</span>
-                        <div>
-                          <p className="text-sm font-semibold accent">
-                            {clock(arrival)} – {clock(departure)}
-                          </p>
-                          <h3 className="mt-1">{a.name}</h3>
-                          <p className="muted text-sm mt-1">{a.description}</p>
-                          <p className="text-sm mt-2">
-                            <strong className="accent">Why this stop? </strong>
-                            {trip.settings.must?.includes(node) && 'Locked must-visit. '}
-                            {selectionReason(trip.settings, a, leg)}
-                          </p>
-                          <p className="text-sm mt-2">
-                            {a.category} · {duration(a.minutes)} ·{' '}
-                            {money(ticket(trip.settings, a.fee)) + ' est. group entry'}
-                          </p>
+              ) : (
+                <>
+                  <p className="muted text-sm mb-6">
+                    {day.visits.length} stops · {duration(day.minutes)} including travel ·{' '}
+                    {money(day.expense)} travel &amp; entry
+                  </p>
+                  <p className="flex items-center gap-2 font-semibold text-sm">
+                    <MapPin size={17} className="accent" />
+                    9:00 AM · {graph.points[0].name}
+                  </p>
+                  {day.visits.map(({ node, arrival, departure, leg }, i) => {
+                    const a = attractions[node - 1]
+                    return (
+                      <div key={node}>
+                        {legRow(leg, i)}
+                        <div className="flex items-start gap-3">
+                          <span className="number">{i + 1}</span>
+                          <div>
+                            <p className="text-sm font-semibold accent">
+                              {clock(arrival)} – {clock(departure)}
+                            </p>
+                            <h3 className="mt-1">{a.name}</h3>
+                            <p className="muted text-sm mt-1">{a.description}</p>
+                            <a
+                              className="inline-flex gap-1 items-center text-sm font-semibold accent mt-2"
+                              href={mapPoint(a)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <MapPin size={14} />
+                              Open in Google Maps
+                            </a>
+                            <p className="text-sm mt-2">
+                              <strong className="accent">Why this stop? </strong>
+                              {trip.settings.must?.includes(node) && 'Locked must-visit. '}
+                              {selectionReason(trip.settings, a, leg)}
+                            </p>
+                            <p className="text-sm mt-2">
+                              {a.category} · {duration(a.minutes)} ·{' '}
+                              {money(ticket(trip.settings, a.fee)) + ' est. group entry'}
+                            </p>
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  )
-                })}
-                {legRow(day.back, day.visits.length)}
-                <p className="flex items-center gap-2 font-semibold text-sm">
-                  <MapPin size={17} className="accent" />
-                  {clock(day.minutes)} · Return to {starts[base].name}
-                </p>
-              </>
-            )}
-          </section>
-          <aside className="space-y-6 min-w-0">
-            {day.visits.length > 0 && (
-              <div className="panel" id="route">
-                <div className="flex items-center justify-between gap-2 mb-4">
-                  <h3>Day {index + 1} route</h3>
-                  {segment >= 0 && (
-                    <button className="accent text-sm font-semibold" onClick={() => inspect(-1)}>
-                      Full route
+                    )
+                  })}
+                  {legRow(day.back, day.visits.length)}
+                  <p className="flex items-center gap-2 font-semibold text-sm">
+                    <MapPin size={17} className="accent" />
+                    {clock(day.minutes)} · Return to {graph.points[0].name}
+                  </p>
+                </>
+              )}
+            </section>
+            <aside className="space-y-6 min-w-0">
+              {day.visits.length > 0 && (
+                <div className="panel" id="route">
+                  <div className="flex items-center justify-between gap-2 mb-4">
+                    <h3>Day {index + 1} route</h3>
+                    {segment >= 0 && (
+                      <button className="accent text-sm font-semibold" onClick={() => inspect(-1)}>
+                        Full route
+                      </button>
+                    )}
+                  </div>
+                  <div className="flex flex-wrap gap-2 mb-4">
+                    <button className="option" aria-pressed={!geo} onClick={() => show(false)}>
+                      AI graph
                     </button>
+                    <button className="option" aria-pressed={geo} onClick={() => show(true)}>
+                      Geographic map
+                    </button>
+                  </div>
+                  {geo ? (
+                    <Suspense fallback={<p>Loading map…</p>}>
+                      <GeoMap key={index} trip={trip} graph={graph} path={path} index={index} />
+                    </Suspense>
+                  ) : (
+                    <Network
+                      key={index + '-' + segment}
+                      graph={graph}
+                      path={path}
+                      start={path[0]}
+                      stops={day.visits.map((v) => v.node)}
+                    />
                   )}
+                  <p className="muted text-sm mt-4">
+                    {path.map((n) => graph.points[n].name).join(' → ')}
+                  </p>
+                  <p className="text-xs muted mt-2">
+                    Simulated paths · S = base · Numbers = visits · Graph dots = other nodes
+                  </p>
+                  <a
+                    href={
+                      '#compare/' +
+                      trip.id +
+                      '/' +
+                      path[0] +
+                      '/' +
+                      (segment < 0 ? day.visits[0].node : path.at(-1))
+                    }
+                    className="btn w-full mt-5"
+                  >
+                    <GitCompareArrows size={18} />
+                    Compare {segment < 0 ? 'first' : 'this'} leg
+                  </a>
                 </div>
-                <div className="flex flex-wrap gap-2 mb-4">
-                  <button className="option" aria-pressed={!geo} onClick={() => show(false)}>
-                    AI graph
-                  </button>
-                  <button className="option" aria-pressed={geo} onClick={() => show(true)}>
-                    Geographic map
-                  </button>
-                </div>
-                {geo ? (
-                  <Suspense fallback={<p>Loading map…</p>}>
-                    <GeoMap key={index} trip={trip} graph={graph} path={path} index={index} />
-                  </Suspense>
-                ) : (
-                  <Network
-                    key={index + '-' + segment}
-                    graph={graph}
-                    path={path}
-                    start={path[0]}
-                    stops={day.visits.map((v) => v.node)}
-                  />
-                )}
-                <p className="muted text-sm mt-4">
-                  {path.map((n) => graph.points[n].name).join(' → ')}
-                </p>
-                <p className="text-xs muted mt-2">
-                  Simulated paths · S = base · Numbers = visits · Graph dots = other nodes
-                </p>
-                <a
-                  href={
-                    '#compare/' +
-                    trip.id +
-                    '/' +
-                    path[0] +
-                    '/' +
-                    (segment < 0 ? day.visits[0].node : path.at(-1))
-                  }
-                  className="btn w-full mt-5"
-                >
-                  <GitCompareArrows size={18} />
-                  Compare {segment < 0 ? 'first' : 'this'} leg
-                </a>
-              </div>
-            )}
-            <Budget trip={trip} />
-            <Expenses trip={trip} update={update} />
-            <Suspense fallback={null}>
-              <TravelKit trip={trip} update={update} />
-            </Suspense>
-          </aside>
-        </div>
+              )}
+              <Budget trip={trip} />
+              <Expenses trip={trip} update={update} />
+              <Suspense fallback={null}>
+                <TravelKit trip={trip} update={update} />
+              </Suspense>
+            </aside>
+          </div>
+        )}
       </div>
     </>
   )

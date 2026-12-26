@@ -700,3 +700,125 @@ header.story-header {
     font-size: 10px;
   }
 }
+
+.orbit-type h2 {
+  text-align: center;
+  font-size: min(3.1vw, 5.3vh);
+  line-height: 1.06;
+}
+.orbit-type h2 em {
+  display: block;
+}
+.collection-bar,
+.collection-picker,
+.collection-picker button,
+.all-places {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.collection-bar {
+  gap: 16px;
+  justify-content: flex-start;
+  margin-bottom: 2.4vh;
+}
+.collection-picker {
+  gap: 3px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.collection-picker span {
+  min-width: 8.3em;
+  text-align: center;
+}
+.collection-picker button {
+  height: 33px;
+  width: 33px;
+  border-radius: 50%;
+  border: 1px solid #fff4;
+}
+.collection-picker button:hover {
+  color: var(--mint);
+  border-color: var(--mint);
+}
+.all-places {
+  background: var(--mint);
+  border-radius: 30px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #031b1a;
+  padding: 10px 15px;
+  gap: 5px;
+}
+.all-places:hover {
+  background: #b4fff4;
+}
+.stage[data-scene='3'] .postcard:nth-child(n + 6) {
+  pointer-events: none;
+}
+@media (max-aspect-ratio: 1/1) {
+  .orbit-type h2 {
+    font-size: min(5.4vw, 4.3svh);
+  }
+  .city-list {
+    left: 10%;
+    width: 86%;
+    top: max(70px, 10svh);
+  }
+  .city-link {
+    font-size: min(10vw, 4.45svh);
+  }
+  .collection-bar {
+    margin: 0 0 1.4svh -6vw;
+    gap: 1vw;
+  }
+  .collection-picker,
+  .all-places {
+    font-size: clamp(9px, 2.66vw, 13px);
+    white-space: nowrap;
+  }
+  .collection-picker button {
+    width: 7.4vw;
+    height: 7.4vw;
+    max-width: 34px;
+    max-height: 34px;
+  }
+  .all-places {
+    padding: 9px 2.25vw;
+  }
+}
+@media (max-height: 650px) and (orientation: portrait) {
+  .city-link {
+    font-size: 4svh;
+  }
+  .collection-bar {
+    margin-bottom: 4px;
+  }
+  .city-info .lead {
+    line-height: 1.15;
+  }
+}
+@media (orientation: landscape) and (max-width: 980px) {
+  .collection-bar {
+    gap: 8px;
+  }
+  .all-places,
+  .collection-picker {
+    font-size: 11px;
+  }
+  .all-places {
+    padding: 8px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .collection-bar {
+    margin-bottom: 1vh;
+  }
+  .city-link {
+    font-size: 9.2vh;
+  }
+  .collection-picker button {
+    width: 26px;
+    height: 26px;
+  }
+}

@@ -23,8 +23,8 @@ export function TripPrint({ trip }: { trip: Trip }) {
         {interests.join(' · ')}
       </p>
       <p>
-        Base · {starts[base].name} &nbsp; | &nbsp; Travel · {trip.km.toFixed(1)} km in{' '}
-        {duration(trip.travelMinutes)}
+        Base · {trip.settings.lodging?.name ?? starts[base].name} &nbsp; | &nbsp; Travel ·{' '}
+        {trip.km.toFixed(1)} km in {duration(trip.travelMinutes)}
       </p>
       <div className="print-totals">
         <strong>
@@ -57,7 +57,7 @@ export function TripPrint({ trip }: { trip: Trip }) {
           </h2>
           {day.visits.length > 0 && (
             <>
-              <p>9:00 AM · Depart from {starts[base].name}</p>
+              <p>9:00 AM · Depart from {trip.settings.lodging?.name ?? starts[base].name}</p>
               {day.visits.map(({ node, arrival, departure, leg }) => {
                 const a = attractions[node - 1]
                 return (
@@ -86,8 +86,9 @@ export function TripPrint({ trip }: { trip: Trip }) {
                 )
               })}
               <p>
-                {clock(day.minutes)} · Return to {starts[base].name} · {day.back.km.toFixed(1)} km ·{' '}
-                {duration(day.back.minutes)} · {money(day.back.fare)}
+                {clock(day.minutes)} · Return to {trip.settings.lodging?.name ?? starts[base].name}{' '}
+                · {day.back.km.toFixed(1)} km · {duration(day.back.minutes)} ·{' '}
+                {money(day.back.fare)}
               </p>
             </>
           )}

@@ -1,4 +1,41 @@
-const cities = ['Hyderabad', 'Vijayawada', 'Visakhapatnam', 'Bengaluru', 'Goa'] as const
+import type { City } from '../ai/graph'
+declare const __TRIP_COUNTS__: Record<City, number>
+const counts = __TRIP_COUNTS__
+export const totalCities = Object.keys(counts).length
+export const totalAttractions = Object.values(counts).reduce((s, n) => s + n, 0)
+export const collections = [
+  {
+    name: 'Signature India',
+    cities: ['Hyderabad', 'Vijayawada', 'Visakhapatnam', 'Bengaluru', 'Goa'],
+  },
+  { name: 'Southern gems', cities: ['Chennai', 'Kochi', 'Pondicherry', 'Mysuru', 'Tirupati'] },
+  { name: 'Hill escapes', cities: ['Munnar', 'Ooty', 'Darjeeling', 'Shillong', 'Shimla'] },
+  { name: 'Living history', cities: ['Jaipur', 'Udaipur', 'Hampi', 'Agra', 'Delhi'] },
+  { name: 'City to summit', cities: ['Mumbai', 'Varanasi', 'Rishikesh', 'Manali', 'Ladakh'] },
+] as const satisfies readonly { name: string; cities: readonly City[] }[]
+const cities = collections[0].cities
+const copy: Partial<Record<City, string>> = {
+  Chennai: 'From the Mylapore temple towers to evening walks on Marina Beach.',
+  Kochi: 'Follow the spice trade through Mattancherry and the waterfront of Fort Kochi.',
+  Pondicherry: 'Wander between shaded courtyards and the rocky promenade.',
+  Mysuru: 'Discover royal halls, hilltop temples and tranquil lakes.',
+  Tirupati: 'Explore hillside shrines and the historic fort at Chandragiri.',
+  Munnar: 'Follow tea-covered slopes to the still waters of Mattupetty.',
+  Ooty: 'Take a slow journey through rose gardens and the misty Nilgiris.',
+  Darjeeling: 'Trace the mountain railway between tea gardens and hilltop views.',
+  Shillong: 'Discover pine-fringed lakes and cascades in the Khasi Hills.',
+  Shimla: 'Stroll the Ridge and explore winding lanes beneath the cedars.',
+  Jaipur: 'Climb through the courtyards of Amber and explore the Pink City.',
+  Udaipur: 'Find quiet lakefront ghats beneath the balconies of City Palace.',
+  Hampi: 'Walk the old bazaar between granite boulders and temple towers.',
+  Agra: 'Discover marble inlay, Mughal gardens and views across the Yamuna.',
+  Delhi: 'Trace centuries of history through sandstone forts and market lanes.',
+  Mumbai: 'Explore Kala Ghoda galleries and watch the light fade over Marine Drive.',
+  Varanasi: 'Follow the river steps from Assi Ghat through the old city.',
+  Rishikesh: 'Cross the Ganges between ashrams and forested foothills.',
+  Manali: 'Explore cedar forests and the mountain villages of the Beas valley.',
+  Ladakh: 'Discover hilltop monasteries and the lanes of Leh beneath the palace.',
+}
 const photo = (city: string) => '/images/' + city.toLowerCase() + '.webp'
 
 const extras = [
@@ -21,7 +58,7 @@ export const cards = [0, 1, 2].flatMap((layer) =>
 
 export const stories = cities.map((city, i) => ({
   city,
-  count: 10,
+  count: counts[city],
   text: [
     'Trace the arches of Charminar, then lose yourself in the colour and spice of the Old City.',
     'Follow the Krishna River from hillside shrines to the rock-cut chambers of Undavalli.',
@@ -30,6 +67,19 @@ export const stories = cities.map((city, i) => ({
     'Wander through the painted lanes of Fontainhas before sunset on a palm-lined beach.',
   ][i],
 }))
+
+// Keep the same 15 physical slots. Only the photographs and links change.
+export function collection(index: number) {
+  if (!index) return { cards, stories }
+  const group = collections[index]
+  return {
+    stories: group.cities.map((city) => ({ city, count: counts[city], text: copy[city]! })),
+    cards: cards.map(({ layer, group: slot }) => {
+      const city = collections[(index + layer) % collections.length].cities[slot]
+      return { city, src: photo(city), layer, group: slot }
+    }),
+  }
+}
 
 // Centre x/y, projected width, roll, depth and yaw in the opening composition.
 export const scattered = [

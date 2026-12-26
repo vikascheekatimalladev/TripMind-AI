@@ -1,4 +1,4 @@
-import { cities, destinations, distance, type City } from './graph.ts'
+import { cities, destinations, distance, type City, type Point } from './graph.ts'
 import type { Preferences } from './planner.ts'
 export const modes = ['Solo', 'Couple', 'Family', 'Friends'] as const
 export const rooms = { Budget: 0.7, Standard: 1, Premium: 2 }
@@ -18,6 +18,11 @@ export type Options = {
   access?: boolean
   origin?: City
   rates?: Partial<Rates>
+  lodging?: Point
+  stayTotal?: number
+  roundTrip?: number
+  perBed?: boolean
+  allocation?: number
 }
 export const count = (p: Options) => p.travellers ?? 1
 export const dayMs = 86400000
@@ -66,6 +71,30 @@ export function validateOptions(p: Preferences) {
     (p.access !== undefined && typeof p.access !== 'boolean')
   )
     throw Error('Invalid travel preferences.')
+  for (const amount of [p.stayTotal, p.roundTrip, p.allocation]) {
+    if (amount !== undefined && (!Number.isSafeInteger(amount) || amount < 0 || amount > 10000000))
+      throw Error('Enter a whole group cost between ₹0 and ₹1,00,00,000.')
+  }
+  if (p.perBed !== undefined && typeof p.perBed !== 'boolean')
+    throw Error('Invalid accommodation unit.')
+  if (p.lodging !== undefined) {
+    const h = p.lodging
+    if (
+      !h ||
+      typeof h.name !== 'string' ||
+      !h.name.trim() ||
+      h.name.length > 100 ||
+      !Number.isFinite(h.lat) ||
+      !Number.isFinite(h.lon) ||
+      Math.abs(h.lat) > 90 ||
+      Math.abs(h.lon) > 180
+    )
+      throw Error('Enter a name and valid decimal coordinates.')
+    if (!destinations[p.city].starts.some((a) => distance(a, h) <= 100))
+      throw Error(
+        'The hotel must be within 100 km of a local starting point. Check the coordinates.',
+      )
+  }
   const seen = new Set<number>()
   for (const list of [p.must, p.exclude]) {
     if (list === undefined) continue
@@ -108,8 +137,9 @@ export const vehicles = (p: Preferences) =>
   p.transport === 'Public transit' ? count(p) : Math.ceil(count(p) / 4)
 export const ticket = (p: Preferences, fee: number) =>
   Math.round((fee * rates(p).entry) / 100) * count(p)
-export const transferCost = (p: Preferences) => rates(p).transfer * count(p)
+export const unitCount = (p: Options) => (p.perBed ? count(p) : Math.ceil(count(p) / 2))
+export const transferCost = (p: Preferences) => p.roundTrip ?? rates(p).transfer * count(p)
 export const fixedCosts = (p: Preferences) => ({
   Meals: rates(p).meal * count(p) * p.days,
-  Stay: rates(p).room * Math.ceil(count(p) / 2) * (p.days - 1),
+  Stay: p.days === 1 ? 0 : (p.stayTotal ?? rates(p).room * unitCount(p) * (p.days - 1)),
 })

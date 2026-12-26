@@ -39,7 +39,7 @@ export function forecastDates(
 }
 export async function forecast(trip: Trip, dates: string[], signal: AbortSignal) {
   const { city, base } = trip.settings
-  const { lat, lon } = destinations[city].starts[base]
+  const { lat, lon } = trip.settings.lodging ?? destinations[city].starts[base]
   const params = new URLSearchParams({
     latitude: String(lat),
     longitude: String(lon),

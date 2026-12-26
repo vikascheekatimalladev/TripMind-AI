@@ -709,3 +709,74 @@ input,
   font-weight: 600;
   box-shadow: 0 6px 20px #0002;
 }
+.trip-tools {
+  display: flex;
+  gap: 6px;
+  padding: 5px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  margin: 0 0 24px;
+  box-shadow: var(--shade);
+}
+.trip-tools button {
+  flex: 1;
+  padding: 12px 8px;
+  border-radius: 11px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+.trip-tools button:hover,
+.trip-tools button[aria-pressed='true'] {
+  background: var(--soft);
+  color: var(--teal);
+}
+.trip-tools button[aria-pressed='true'] {
+  box-shadow: inset 0 0 0 1px var(--teal);
+}
+.travel-help h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.travel-help h3 svg {
+  color: var(--teal);
+  width: 20px;
+}
+.travel-help .rate-box {
+  padding: 14px;
+  background: var(--soft);
+  border-radius: 12px;
+}
+.travel-help .rate-box strong {
+  font-size: 16px;
+  color: var(--teal);
+}
+.travel-help summary {
+  line-height: 1.5;
+}
+.travel-help .btn.compact {
+  padding: 8px 12px;
+  font-size: 13px;
+  gap: 6px;
+}
+@media (max-width: 720px) {
+  .trip-tools {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+  .trip-tools button {
+    font-size: 13px;
+    padding: 10px 4px;
+  }
+}
+.travel-help label:has(input[type='checkbox']) {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+}
+.travel-help .btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}

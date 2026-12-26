@@ -168,6 +168,7 @@ export default function Workspace({
         ) : page === 'compare' ? (
           <Comparison
             city={compareLeg ? current.settings.city : 'Hyderabad'}
+            lodging={compareLeg ? current.settings.lodging : undefined}
             base={compareLeg ? current.settings.base : 0}
             from={compareLeg ? +from : 0}
             to={compareLeg ? +to : 9}

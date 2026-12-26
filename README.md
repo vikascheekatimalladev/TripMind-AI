@@ -51,7 +51,7 @@ Use the Vite URL instead of opening the HTML file directly. Browser storage belo
 
 Choose **Start Planning** or **Trip Planner** at any time to skip the introduction. Use **Destinations** to jump to the explorer. The progress bar has five scene controls. On a keyboard, focus a city, use the up and down arrows, Home or End to change the selection, and press Enter to plan. On touchscreens, tap an inactive city to preview it, then tap its name or the planning link to open the planner. The closing button uses the current destination.
 
-The homepage loads separately from the planner. One GSAP ScrollTrigger pins the stage and maps native scroll progress to CSS 3D transforms on the same 15 cards. The cards move from a scattered layout through a rotating ring, a tilted mosaic and a destination stack. The selected card expands to fill the screen. Reduced motion disables idle drift and mouse parallax, limits rotation and follows scroll directly. The homepage uses a cinematic dark background in both themes. The functional pages use the selected light or dark theme.
+The orbit headline and city attraction counts come from the JSON catalogue via a small Vite build-time summary. Use the arrows in the destination scene to cycle through Signature India, Southern gems, Hill escapes, Living history and City to summit. Each has five featured cities. **Explore all destinations** opens the searchable catalogue. The images and links change on the existing 15 card elements. The homepage loads separately from the planner. One GSAP ScrollTrigger pins the stage and maps native scroll progress to CSS 3D transforms on the same 15 cards. The cards move from a scattered layout through a rotating ring, a tilted mosaic and a destination stack. The selected card expands to fill the screen. Reduced motion disables idle drift and mouse parallax, limits rotation and follows scroll directly. The homepage uses a cinematic dark background in both themes. The functional pages use the selected light or dark theme.
 
 ## Planning workflow
 
@@ -61,6 +61,49 @@ The homepage loads separately from the planner. One GSAP ScrollTrigger pins the 
 4. **Edit stops** allows dragging within a day, moving by arrows, transferring to another day, replacing, adding, locking or removing. A lock requires inclusion. A destination can be crossed as an intermediate graph node without counting as a visit. Invalid edits leave the previous trip intact. **Reoptimize all days** tries every order of the current visits within each day, retaining shorter feasible routes.
 5. **Trip expenses** separates planned amounts from recorded purchases. Change unit rates to reprice the plan or log an actual expense for one traveller or for everyone. A shared bill is divided equally to the paise, with any remainder assigned one paise at a time in traveller order. Actual spending can exceed the budget. Its remaining balance is shown separately.
 6. Select **Geographic map** for numbered pins and simulated paths. The default **AI graph** remains available offline. Choose **Get forecast** for dated trips. Forecast advice is optional and leaves the schedule unchanged. Add or tick packing items on the itinerary.
+
+## Accommodation and practical assistance
+
+### Recommended stays
+
+Open a generated itinerary and select **Recommended stays**. Adjust the group allowance to immediately rerank estimates, then select **Set allocation** to retain the target. The nightly filter applies to the estimated midpoint per room or per hostel bed. Compare up to three alternatives. **Use area & estimate** changes both the daily base and the accommodation estimate. **Change just the daily base** leaves the current price in place.
+
+The model considers seven lodging types across the catalogue. A hub, local neighbourhood, urban centre, heritage area or retreat has a curated mix of suggested types, interest tags and price factors. No hotel is assumed to exist at the reference pin. For each area the planner recalculates the selected visits and their return legs. Recommendations use the resulting local ride cost and the mean great-circle distance to scheduled stops. Infeasible schedules and prices outside the allowance cannot be applied. The preview gives different feasible areas a place before repeating an area. **Show all** orders options by feasibility, total points and then cost.
+
+| Stay component | Points | Rule |
+| --- | ---: | --- |
+| Proximity | 30 | 30 divided by 1 plus mean straight-line distance in km divided by 5 |
+| Rides | 20 | 20 times the ratio of cheapest feasible ride cost plus ₹1 to this area's ride cost plus ₹1 |
+| Affordability | 25 | Within the cap, subtract five times the fraction used from 25. Above the cap, multiply 20 by cap divided by cost |
+| Preference | 25 | 10 for a matching accommodation tier, 10 for group fit and 5 for an area interest match |
+
+Scores use rounded components. These weights are design choices. Step-free access remains unverified and does not contribute points.
+
+- Nights equal days minus one. A one-day plan has no overnight charge. Private rooms are shared by up to two people. Hostels use one bed per traveller.
+- Available funds equal the whole budget less meals, tickets, local rides and any intercity allowance. The cap is the lower of these funds at the current base and the user's stay allocation. The initial allocation is the planned stay cost.
+- The maximum affordable room rate is `floor(cap / (nights × ceil(travellers / 2)))`. For hostel beds, divide by nights times travellers. Four friends with ₹12,800 allocated across four nights can spend ₹1,600 per room or ₹800 per bed each night, provided the rest of the trip fits.
+- Multiply the city room estimate by the type and neighbourhood factors in [stays.ts](src/ai/stays.ts). In this simulation Friday and Saturday nights have a 10% premium when dates are known. Round the average to whole rupees. The display range is ±20%. Use the midpoint times nights times units for the group total and check against the revised ride costs. These are illustrative assumptions, with no live quote or tax information.
+- **Enter a booked hotel or actual price** accepts an optional property name with decimal latitude and longitude. The pin must be within 100 km of a city starting point. No geocoder is used. An optional all-inclusive group total overrides the estimate. A total over the allocated amount raises a warning. If the whole trip exceeds its budget or a day exceeds its time window, the prior schedule is kept. Clear the total to switch back to an estimate.
+
+The chosen point replaces node zero. The graph retains all attraction IDs and is rebuilt with the existing neighbour and bridge rules. A* reprices every leg and recalculates the schedule. UCS independently checks leg distances on a base change. Day assignments and visit order stay intact unless the user edits them. The graph, geographic pins, PDF, expense totals, comparison and saved JSON share this base. A change can alter edges between other nodes as well. Local rides are simulated.
+
+### External providers and privacy
+
+The app opens searches in new tabs. There is no hotel inventory, account, booking, affiliate code, reservation status or payment processing. The user completes searches with the provider. No automated collection of listings is used.
+
+| Link | Details supplied |
+| --- | --- |
+| Booking.com | City, all travellers as adults and two-person room count via `ss`, `group_adults`, `no_rooms`. Adds `checkin` and `checkout` for dated overnight trips. Check child ages and dormitory arrangements manually |
+| MakeMyTrip, Agoda and Goibibo | Destination pages with platform-specific spellings. Confirm dates, guests and filters on the site |
+| Hostelworld | City pages for backpacker hostel suggestions |
+| [Google Maps URLs](https://developers.google.com/maps/documentation/urls/get-started) | Attraction and area coordinates, hotel or dining searches, or city-to-city driving directions |
+| IRCTC, redBus, MakeMyTrip flights and buses | Provider search forms. Enter journey details there. No unverified fare filters, dates, route codes or seat parameters are inserted |
+
+Providers can redirect, block automated browsers, ask for verification or change accepted parameters. A successful HTTP response does not establish availability or correct prefill. **Copy search details** provides a fallback. The app uses Leh as the local base for Ladakh searches. External clicks share the selected search parameters with that provider. Hotel coordinates are saved with the trip and its export. Requesting weather sends the selected base coordinates to Open-Meteo. A geographic map requests viewport tiles from OpenStreetMap.
+
+**Getting there** accepts a departure city from the catalogue and uses the itinerary destination. Enter a whole-group round-trip total to replace the estimated intercity amount exactly, even when it cannot be divided evenly. Local fares remain separate. Booked totals replace estimates in the plan. Log paid expenses separately to avoid confusing planned commitments with money already spent.
+
+**Local guide** includes transport modes, regional dishes, dining areas, trip tips, area pins and official visitor resources. The 75 neighbourhoods use nearby named reference points from the existing destination data. Area types and prices are suggested search profiles. See the [guide records](src/data/guide.json), [Wikivoyage India](https://en.wikivoyage.org/wiki/India) destination guides and [Incredible India](https://www.incredibleindia.gov.in/en) for context. India's emergency response number 112 is documented by the [Ministry of Home Affairs](https://www.mha.gov.in/sites/default/files/AnnualReport_27122024.pdf#page=268). Check property and transport details directly.
 
 ## Saving and printing an itinerary
 
@@ -99,6 +142,9 @@ Local JSON ──► weighted graph ─────────► A* ──┘
 | [travel.ts](src/ai/travel.ts) | Forecast window, weather guidance and packing rules |
 | [storage.ts](src/ai/storage.ts) | Validation and reconstruction of saved or imported trips |
 | [GeoMap.tsx](src/components/GeoMap.tsx) | On-demand Leaflet map with OpenStreetMap attribution |
+| [TravelHelp.tsx](src/components/TravelHelp.tsx) | Lazy-loaded stays, travel and local guide screens |
+| [stays.ts](src/ai/stays.ts) and [links.ts](src/ai/links.ts) | Area evaluation, stay scoring, route verification and external search builders |
+| [stays.test.mjs](tests/stays.test.mjs) | Shared units, four destination scenarios, manual base changes, constraints and URL checks |
 | [expanded.test.mjs](tests/expanded.test.mjs) | Catalogue, recommendations, editing, expenses, dates and persistence tests |
 | [pages](src/pages/) | Home, planner, itinerary, comparison, saved trips and project explanation |
 | [TripPrint.tsx](src/components/TripPrint.tsx) | Print-only itinerary for all days, using the same trip and explanations as the dashboard |
@@ -119,7 +165,7 @@ The network view spreads crowded markers apart. Its displayed pixel lengths are 
 
 ## Data sources and network use
 
-- The catalogue covers Hyderabad, Vijayawada, Visakhapatnam, Bengaluru, Goa, Chennai, Kochi, Munnar, Ooty, Mysuru, Hampi, Tirupati, Pondicherry, Delhi, Agra, Manali, Shimla, Rishikesh, Varanasi, Ladakh (Leh area), Mumbai, Jaipur, Udaipur, Darjeeling and Shillong. The cinematic opening uses only the original five. Catalogue images load lazily and the full dataset is outside the homepage bundle.
+- The catalogue covers Hyderabad, Vijayawada, Visakhapatnam, Bengaluru, Goa, Chennai, Kochi, Munnar, Ooty, Mysuru, Hampi, Tirupati, Pondicherry, Delhi, Agra, Manali, Shimla, Rishikesh, Varanasi, Ladakh (Leh area), Mumbai, Jaipur, Udaipur, Darjeeling and Shillong. The cinematic opening starts with the original five and has five switchable collections. Catalogue images load lazily and the full dataset is outside the homepage bundle.
 - The five original city datasets were retained. Of the 250 attraction pins, 142 carry a source link to the relevant English [Wikivoyage](https://en.wikivoyage.org/) destination article, including [Munnar](https://en.wikivoyage.org/wiki/Munnar), [Hampi](https://en.wikivoyage.org/wiki/Hampi) and [Leh](https://en.wikivoyage.org/wiki/Leh). These listing coordinates are credited to the respective Wikivoyage contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The remaining 108 are approximate reference pins. The catalogue contains independently written descriptions and simulated planning values. Source links indicate provenance. All pins can differ from actual entrances. No point has been field surveyed for this project.
 - Fees, access costs, visit lengths, lodging, climate classes, indoor labels and group preferences are estimates or heuristics. Access is marked unverified. Dietary and step-free preferences produce reminders only. Verify routes, accessibility, seasonal restrictions, altitude requirements, permits and opening times independently.
 - [Leaflet](https://leafletjs.com/) requests visible tiles from [OpenStreetMap](https://www.openstreetmap.org/copyright) only when a map is opened. The app keeps browser caching, visible credits and the default browser referrer. It has no bulk downloader or offline tile cache. Follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and arrange a suitable provider for heavier deployments. Lines connect graph points and cannot provide turn-by-turn directions.
@@ -201,12 +247,14 @@ With no required stops, **Regenerate** rotates each day's first choice among up 
 
 ## Testing
 
-The 67 automated tests run with `npm test`.
+The 76 automated tests run with `npm test`.
 
 - **Shortest paths.** Floyd–Warshall independently computes the distance for each of 121 ordered node pairs on each of 75 destination/base graphs. Both searches are checked against all 9,075 pairs, including identical endpoints. Tests verify reconstructed routes, expansion costs, frontier membership and the heuristic’s admissibility and edge-by-edge consistency.
 - **Benchmarks.** An instrumented adjacency list counts the execution of one trace plus 1,000 measured searches per algorithm. The test changes an edge weight and checks that the measured path cost and distance respond. The timing check uses the actual elapsed time, with no target speed or expected winner.
 - **Schedules.** The matrix covers 25 destinations, three bases per city, three paces, durations from one to seven days, four interest profiles and four budget cases. For each profile the test computes the minimum using UCS. It checks rejection at ₹1 below the minimum, then checks schedules at the minimum, ₹1,000 above and ₹20,000 above. That gives 25,200 cases, comprising 6,300 expected rejections and 18,900 schedules. For each schedule the test reconstructs distance from edges and independently checks times, fees, the return to base, unique visits and total cost.
 - **Edge cases.** Tests cover input validation, an exact daily time limit and an overrun, partial trips, regeneration, disconnected goals, a missing return path and matched versus extra stops. Normal graphs are connected by construction, so the disconnected cases use modified test graphs.
+
+The stay fixtures use Hyderabad for three days solo with ₹10,000, Goa for five days with four friends and ₹50,000, Munnar for three days as a couple with ₹20,000 and Jaipur for three days with four family members and ₹35,000. Tests cover insufficient stay allocation, a manually entered stay over the allocation, a total exceeding the whole budget, a one-day trip, changed hotel coordinates, group transport, weekend rates, persistence, all area anchors and URL construction. Unit tests require no live network.
 
 ### Browser checks for a demonstration
 
@@ -258,3 +306,10 @@ Use **Saved Trips** to reopen a saved itinerary after refreshing, then check Edi
 **17. What kind of AI is the packing assistant?** It applies explicit if–then rules to known trip facts. For example, an itinerary containing a beach adds a towel and sandals.
 
 **18. Why are actual expenses separate?** The hard budget is a planning constraint. The ledger records what was spent, including overruns, so it can reveal differences from the estimate.
+
+
+**19. How does a hotel affect search?** Its coordinates replace the daily base. The graph changes and the planner recomputes each visit and return leg with A*. UCS cross-checks distances when applying the new location.
+
+**20. Why can a cheaper room cost more overall?** A distant base can increase daily rides and push a day outside the permitted travel window. Stay scoring accounts for both proximity and simulated transport costs.
+
+**21. Is a recommendation a real booking offer?** No. It is a transparent estimate for a type of accommodation in an area. Check actual rates and availability on the external provider and enter the confirmed group total.

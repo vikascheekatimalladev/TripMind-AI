@@ -92,7 +92,7 @@ function makeRouter(p: Preferences, graph: Graph) {
 export function plan(p: Preferences, variant = 0, network?: Graph): Trip {
   validate(p)
   if (!Number.isSafeInteger(variant) || variant < 0) throw Error('Invalid regeneration number.')
-  const graph = network ?? makeGraph(p.city, p.base)
+  const graph = network ?? makeGraph(p.city, p.base, p.lodging)
   const attractions = destinations[p.city].attractions
   const pace = paces[p.pace]
   const costs = { ...fixedCosts(p), Transport: transferCost(p), Entry: 0 }
@@ -283,7 +283,11 @@ export function recalculate(t: Trip, order = orderOf(t), p = t.settings): Trip {
     throw Error('Choose at least one available stop with no repeats.')
   if (p.must?.some((id) => !ids.includes(id)))
     throw Error('Unlock this must-visit stop before removing it.')
-  return { ...t, settings: p, ...schedule(p, order, makeRouter(p, makeGraph(p.city, p.base))) }
+  return {
+    ...t,
+    settings: p,
+    ...schedule(p, order, makeRouter(p, makeGraph(p.city, p.base, p.lodging))),
+  }
 }
 // Seed the hardest required stops first. Test every insertion against complete return trips.
 function insertPlan(p: Preferences, variant: number, route: Router): Trip {
@@ -332,7 +336,10 @@ function insertPlan(p: Preferences, variant: number, route: Router): Trip {
 export function optimize(t: Trip) {
   let best = t
   const order = orderOf(t)
-  const route = makeRouter(t.settings, makeGraph(t.settings.city, t.settings.base))
+  const route = makeRouter(
+    t.settings,
+    makeGraph(t.settings.city, t.settings.base, t.settings.lodging),
+  )
   order.forEach((day, d) => {
     function permute(i: number) {
       if (i === day.length) {

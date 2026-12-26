@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Play, Pause, RotateCcw, StepForward, RefreshCw } from 'lucide-react'
-import { cities, makeGraph, type City, type Graph } from '../ai/graph'
+import { cities, makeGraph, type City, type Point, type Graph } from '../ai/graph'
 import { benchmark, benchmarkRuns, type Method } from '../ai/search'
 import { Network } from '../components/Network'
 
@@ -79,11 +79,13 @@ function Result({
 }
 export default function Comparison({
   city,
+  lodging,
   base,
   from,
   to,
 }: {
   city: City
+  lodging?: Point
   base: number
   from: number
   to: number
@@ -92,7 +94,10 @@ export default function Comparison({
   const [start, setStart] = useState(from)
   const [goal, setGoal] = useState(to)
   const [run, setRun] = useState(0)
-  const graph = useMemo(() => makeGraph(place, place === city ? base : 0), [place, city, base])
+  const graph = useMemo(
+    () => makeGraph(place, place === city ? base : 0, place === city ? lodging : undefined),
+    [place, city, base, lodging],
+  )
   const [a, u] = useMemo(
     () => [benchmark(graph, start, goal, 'A*'), benchmark(graph, start, goal, 'UCS')],
     [graph, start, goal, run],
