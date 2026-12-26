@@ -31,3 +31,6 @@ Thumbs.db
 credentials*.json
 service-account*.json
 secrets/
+
+# Vercel project linking and local build state
+.vercel/
