@@ -1,6 +1,6 @@
-# TripMind AI Cinematic
+# TripMind AI Lite
 
-**Intelligent Travel Planning and Route Optimization System** · `main` branch
+**Intelligent Travel Planning and Route Optimization System** · `lite` branch
 
 A Fundamentals of Artificial Intelligence mini-project built with React and TypeScript. All search, scheduling and storage happen in the browser. The application requires no API key, sign-in, database or backend.
 
@@ -31,13 +31,13 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite, usually `http://localhost:5173`. For a separate TypeScript check, run `npx tsc --noEmit`. The initial installation downloads the npm dependencies. Fonts, illustrations, data and application code are bundled locally. After installation the core planner, expense tools, itinerary editor, graph, checklists and local saves work on the local server without internet access. Geographic tiles and new forecasts need a network connection.
+Open the local address printed by Vite, usually `http://localhost:5174`. For a separate TypeScript check, run `npx tsc --noEmit`. The initial installation downloads the npm dependencies. Fonts, illustrations, data and application code are bundled locally. After installation the core planner, expense tools, itinerary editor, graph, checklists and local saves work on the local server without internet access. Geographic tiles and new forecasts need a network connection.
 
 | Command | Purpose |
 | --- | --- |
 | `npm test` | Run the algorithm and itinerary tests with Node's built-in test runner |
 | `npm run build` | Type-check and create the static production bundle in `dist/` |
-| `npm run preview` | Serve the built bundle, usually on port 4173 |
+| `npm run preview` | Serve the built bundle, usually on port 4174 |
 
 Use the Vite URL instead of opening the HTML file directly. Browser storage belongs to the origin, so development and preview URLs have separate saved trips. To run from a source ZIP, extract it before running the installation commands.
 
@@ -53,17 +53,17 @@ Before a public build, set the other edition’s absolute HTTPS address in the b
 
 ## Three-minute viva walkthrough
 
-1. Open **Destinations** on the homepage and choose **Goa**. Choose Panjim Bus Stand, ₹10,000, three days, Beaches and Nature, and Balanced pace. Generate the itinerary.
+1. Search for **Goa** on the homepage and select its card. Choose Panjim Bus Stand, ₹10,000, three days, Beaches and Nature, and Balanced pace. Generate the itinerary.
 2. Switch days. Read **Why this stop?** for a matched interest and an extra stop. Show how every sightseeing day starts at 9 AM, includes travel and ends back at the base. Pick **Show leg** and select a graph node to inspect its direct neighbours.
 3. Open **Compare this leg**. For a longer example, open **AI Comparison** from the header and use Hyderabad Deccan Station to Shilparamam. Click **Visualize search**, pause and step forward. Point out the equal shortest distances and compare the explored nodes. Times vary by run.
 4. Use Back until the itinerary opens. Show the expenses chart and choose **Print / PDF**. Save the trip in the app, then regenerate it. Reopen the original in **Saved Trips**. Deletion asks for confirmation.
 5. Edit the trip and enter ₹100. Show how the planner explains the minimum cost for essentials and one feasible outing.
 
-## Interactive homepage
+## Lite homepage
 
-Choose **Start Planning** or **Trip Planner** at any time to skip the introduction. Use **Destinations** to jump to the explorer. The progress bar has five scene controls. On a keyboard, focus a city, use the up and down arrows, Home or End to change the selection, and press Enter to plan. On touchscreens, tap an inactive city to preview it, then tap its name or the planning link to open the planner. The closing button uses the current destination.
+Choose **Start Planning** to enter a trip directly, or **Find My Destination** to rank destinations by preference and budget. Search the grid by city, region, category or attraction, then choose a card to open its planner. **Filter and compare destinations** opens the full explorer.
 
-The orbit headline and city attraction counts come from the JSON catalogue via a small Vite build-time summary. Use the arrows in the destination scene to cycle through Signature India, Southern gems, Hill escapes, Living history and City to summit. Each has five featured cities. **Explore all destinations** opens the searchable catalogue. The images and links change on the existing 15 card elements. The homepage loads separately from the planner. One GSAP ScrollTrigger pins the stage and maps native scroll progress to CSS 3D transforms on the same 15 cards. The cards move from a scattered layout through a rotating ring, a tilted mosaic and a destination stack. The selected card expands to fill the screen. Reduced motion disables idle drift and mouse parallax, limits rotation and follows scroll directly. The homepage uses a cinematic dark background in both themes. The functional pages use the selected light or dark theme.
+Vite extracts a small directory from the shared JSON catalogue at build time. Only display fields and attraction names are included on the homepage. The Hampi photograph uses responsive WebP sources and the grid loads small local thumbnails lazily. The homepage supports both themes, native scrolling and keyboard navigation with CSS transitions. It has no animation framework, scroll pinning or continuous render loop. The interactive search replay, geographic map and charts load in the planning workspace.
 
 ## Planning workflow
 
@@ -127,7 +127,7 @@ Saved itineraries update automatically after successful edits. **Edit** regenera
 
 | Layer | Technology and role |
 | --- | --- |
-| UI | React, TypeScript, Tailwind CSS, Lucide React, Framer Motion, GSAP and ScrollTrigger |
+| UI | React, TypeScript, Tailwind CSS, Lucide React and CSS transitions |
 | Views | Recharts expense chart, Leaflet map and an interactive SVG node-link diagram |
 | Logic | Pure TypeScript graph construction, search and planning modules |
 | Data | Local JSON for travel information and LocalStorage for saved trips and theme |
@@ -160,7 +160,7 @@ Local JSON ──► weighted graph ─────────► A* ──┘
 | [expanded.test.mjs](tests/expanded.test.mjs) | Catalogue, recommendations, editing, expenses, dates and persistence tests |
 | [pages](src/pages/) | Home, planner, itinerary, comparison, saved trips and project explanation |
 | [TripPrint.tsx](src/components/TripPrint.tsx) | Print-only itinerary for all days, using the same trip and explanations as the dashboard |
-| [Homepage animation](src/story/animate.ts) | Pose interpolation, depth, scroll progress, pointer movement and cleanup |
+| [Lite homepage](src/pages/Home.tsx) | Searchable directory, responsive hero and links to the planner |
 | [Network.tsx](src/components/Network.tsx) | Shared interactive graph for the itinerary and comparison |
 | [ai.test.mjs](tests/ai.test.mjs) | Independent shortest-path checks and schedule invariants |
 
@@ -177,7 +177,7 @@ The network view spreads crowded markers apart. Its displayed pixel lengths are 
 
 ## Data sources and network use
 
-- The catalogue covers Hyderabad, Vijayawada, Visakhapatnam, Bengaluru, Goa, Chennai, Kochi, Munnar, Ooty, Mysuru, Hampi, Tirupati, Pondicherry, Delhi, Agra, Manali, Shimla, Rishikesh, Varanasi, Ladakh (Leh area), Mumbai, Jaipur, Udaipur, Darjeeling and Shillong. The cinematic opening starts with the original five and has five switchable collections. Catalogue images load lazily and the full dataset is outside the homepage bundle.
+- The catalogue covers Hyderabad, Vijayawada, Visakhapatnam, Bengaluru, Goa, Chennai, Kochi, Munnar, Ooty, Mysuru, Hampi, Tirupati, Pondicherry, Delhi, Agra, Manali, Shimla, Rishikesh, Varanasi, Ladakh (Leh area), Mumbai, Jaipur, Udaipur, Darjeeling and Shillong. Catalogue images load lazily and the full dataset is outside the homepage bundle.
 - The five original city datasets were retained. Of the 250 attraction pins, 142 carry a source link to the relevant English [Wikivoyage](https://en.wikivoyage.org/) destination article, including [Munnar](https://en.wikivoyage.org/wiki/Munnar), [Hampi](https://en.wikivoyage.org/wiki/Hampi) and [Leh](https://en.wikivoyage.org/wiki/Leh). These listing coordinates are credited to the respective Wikivoyage contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The remaining 108 are approximate reference pins. The catalogue contains independently written descriptions and simulated planning values. Source links indicate provenance. All pins can differ from actual entrances. No point has been field surveyed for this project.
 - Fees, access costs, visit lengths, lodging, climate classes, indoor labels and group preferences are estimates or heuristics. Access is marked unverified. Dietary and step-free preferences produce reminders only. Verify routes, accessibility, seasonal restrictions, altitude requirements, permits and opening times independently.
 - [Leaflet](https://leafletjs.com/) requests visible tiles from [OpenStreetMap](https://www.openstreetmap.org/copyright) only when a map is opened. The app keeps browser caching, visible credits and the default browser referrer. It has no bulk downloader or offline tile cache. Follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and arrange a suitable provider for heavier deployments. Lines connect graph points and cannot provide turn-by-turn directions.

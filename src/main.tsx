@@ -1,16 +1,19 @@
 import { lazy, Suspense, useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
-import { motion, MotionConfig } from 'framer-motion'
-import { Bookmark, Menu, Moon, Sun, X, LoaderCircle } from 'lucide-react'
+import Home from './pages/Home'
+import { Bookmark, Menu, Moon, Sun, X } from 'lucide-react'
 import type { Trip } from './ai/planner'
 import { editionUrl } from './edition'
 import './style.css'
 
-const otherEdition = editionUrl(import.meta.env.VITE_LITE_URL, new URL(location.href), 'Lite')
+const otherEdition = editionUrl(
+  import.meta.env.VITE_CINEMATIC_URL,
+  new URL(location.href),
+  'Cinematic',
+)
 const Workspace = lazy(() => import('./Workspace'))
 import '@fontsource-variable/inter'
 import '@fontsource-variable/plus-jakarta-sans'
-const Home = lazy(() => import('./pages/Home'))
 function Brand() {
   return (
     <a href="#home" className="brand">
@@ -61,13 +64,12 @@ function App() {
   const active = ['edit', 'trip'].includes(page) ? 'plan' : page === 'find' ? 'explore' : page
   const loader = (
     <div className="loading" role="status">
-      <LoaderCircle className="animate-spin" size={28} />
       Planning your route…
     </div>
   )
   return (
-    <MotionConfig reducedMotion="user">
-      <header className={active === 'home' ? 'story-header' : undefined}>
+    <>
+      <header>
         <div
           className="wrap topbar"
           onClick={(e) => {
@@ -115,37 +117,21 @@ function App() {
           </div>
         </div>
       </header>
-      <motion.main
-        key={page === 'home' ? 'home' : 'workspace'}
-        initial={active === 'home' ? false : { opacity: 0.3, y: 8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.22 }}
-      >
-        <Suspense
-          fallback={
-            active === 'home' ? (
-              <div className="travel-loader" role="status">
-                <img src="/mark.svg" alt="" width="46" />
-                TripMind AI
-              </div>
-            ) : (
-              loader
-            )
-          }
-        >
-          {page === 'home' ? (
-            <Home />
-          ) : (
+      <main>
+        {page === 'home' ? (
+          <Home />
+        ) : (
+          <Suspense fallback={loader}>
             <Workspace hash={hash} drafts={drafts} setDrafts={setDrafts} />
-          )}
-        </Suspense>
-      </motion.main>
-      <footer className={active === 'home' ? 'story-footer' : undefined}>
+          </Suspense>
+        )}
+      </main>
+      <footer>
         <div className="wrap flex justify-between items-center flex-wrap gap-3">
           <Brand />
           {otherEdition && (
             <a href={otherEdition} target="_blank" rel="noopener noreferrer">
-              Switch to Lite Edition
+              Switch to Cinematic Edition
             </a>
           )}
           <a href="/images/postcards/credits.txt" target="_blank" rel="noreferrer">
@@ -154,7 +140,7 @@ function App() {
           <a href="#about">Educational simulation · Costs and routes are estimates</a>
         </div>
       </footer>
-    </MotionConfig>
+    </>
   )
 }
 createRoot(document.getElementById('root')!).render(<App />)

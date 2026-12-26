@@ -1,5 +1,5 @@
 import { lazy, Suspense, useState, useEffect, type Dispatch, type SetStateAction } from 'react'
-import { LoaderCircle, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { key, readTrips } from './ai/storage'
 import { plan, type Trip, type Preferences } from './ai/planner'
 import { cities, destinations, type City } from './ai/graph'
@@ -99,7 +99,6 @@ export default function Workspace({
   const city = cities.includes(arg as City) ? (arg as City) : 'Goa'
   const loader = (
     <div className="loading" role="status">
-      <LoaderCircle className="animate-spin" size={28} />
       Planning your route…
     </div>
   )

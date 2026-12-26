@@ -12,8 +12,6 @@
   "dependencies": {
     "@fontsource-variable/inter": "^6.0.0",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.0",
-    "framer-motion": "^15.0.3",
-    "gsap": "^3.15.1",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.96.0",
     "react": "^19.3.1",

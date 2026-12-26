@@ -20,18 +20,6 @@ Photorealistic-natural. A single premium travel magazine photograph of Bengaluru
 
 Photorealistic-natural. A single premium travel magazine photograph of Visakhapatnam, Andhra Pradesh, South India. A sunny elevated view from Kailasagiri hill of the curving shoreline along the scenic Beach Road and lush green hills meeting sparkling azure blue Bay of Bengal, Visakhapatnam seaside city buildings, bright blue sky with light clouds, a few tropical fronds framing. Horizontal 3:2 landscape. Vibrant natural colors, sharp realistic details, authentic editorial photo. Key landmark centered so works also cropped to square. Full bleed, no typography, no graphics, no watermark.
 
-## Additional destination photography
+## Lite photography
 
-The homepage combines the five original illustrations above with ten photographs from Wikimedia Commons. See [photo credits and individual licences](public/images/postcards/credits.txt) for authors, file pages, adaptations and licence links. The same list is available from the app footer.
-
-| Destination | Photographs |
-| --- | --- |
-| Hyderabad | Golconda Fort and Chowmahalla Palace |
-| Vijayawada | Kanaka Durga Temple and Undavalli Caves |
-| Visakhapatnam | Rushikonda Beach and Kailasagiri |
-| Bengaluru | Cubbon Park and Bengaluru Palace |
-| Goa | Fort Aguada and the Basilica of Bom Jesus |
-
-### Expanded destination explorer
-
-Twenty additional Wikimedia Commons photographs are bundled locally for Chennai through Shillong. The app loads them lazily outside the cinematic homepage. The [photo credits](public/images/postcards/credits.txt) list authors, source pages and the licence for each resized WebP cover.
+The Hampi hero uses two resized WebP copies (960 and 1920 pixels wide) of iMahesh’s Virupaksha Temple photograph under CC BY-SA 4.0. The 25 grid thumbnails use the five illustrations and twenty local Wikimedia Commons covers. The [photo credits](public/images/postcards/credits.txt) give each photo’s author, original file and licence. The same list is available in the footer. Resized and cropped copies retain the applicable licences.
