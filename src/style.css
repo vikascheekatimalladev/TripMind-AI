@@ -609,3 +609,103 @@ input,
     opacity: 1;
   }
 }
+
+/* Travel workspace */
+.page input:not(.indent-icon):not(.field-icon + input) {
+  padding-inline: 12px;
+}
+.page input[type='checkbox'] {
+  width: 17px;
+  height: 17px;
+  margin: 0;
+  accent-color: var(--teal);
+  flex: none;
+}
+.page input:disabled {
+  opacity: 0.6;
+}
+.page summary {
+  cursor: pointer;
+  color: var(--teal);
+  font-size: 14px;
+  font-weight: 600;
+}
+.match-badge {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  color: white;
+  background: #075a51;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+.page article,
+.page section,
+.page aside,
+.page .panel,
+.page label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.page :is(input, select) {
+  min-width: 0;
+  max-width: 100%;
+}
+.page .compact {
+  font-size: 13px;
+  padding: 6px 10px;
+  min-height: 34px;
+  height: auto;
+  margin: 0;
+}
+.page .compact select {
+  height: 34px;
+  margin: 0;
+  font-size: 13px;
+}
+@media (min-width: 951px) and (max-width: 1100px) {
+  .topbar nav {
+    gap: 16px;
+  }
+}
+.edit-stops {
+  background: var(--soft);
+  padding: 14px;
+  border-radius: 12px;
+}
+.edit-stops button:not(.btn) {
+  padding: 6px;
+}
+.edit-stops button:disabled {
+  opacity: 0.35;
+}
+.expense-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+.map-pin {
+  background: #006c5b;
+  color: white;
+  display: grid;
+  place-items: center;
+  border: 2px solid white;
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #0005;
+  font-weight: 700;
+}
+.compare-jump {
+  position: fixed;
+  right: 5%;
+  bottom: 20px;
+  z-index: 4;
+  padding: 12px 20px;
+  border-radius: 30px;
+  background: #006c5b;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 6px 20px #0002;
+}

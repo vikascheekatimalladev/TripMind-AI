@@ -1,6 +1,6 @@
 TripMind AI | Destination postcards
 
-Wikimedia Commons photographs. Files have been resized, compressed to WebP and cropped in the interface. Each photo remains under the Creative Commons licence linked below it.
+Wikimedia Commons photographs. Files have been resized, compressed to WebP and cropped in the interface. Each photograph retains its listed licence or public domain status.
 
 golconda.webp — Bernard Gagnon
 https://commons.wikimedia.org/wiki/File:Golconda_Fort_005.jpg
@@ -41,3 +41,65 @@ https://creativecommons.org/licenses/by-sa/3.0/
 basilica.webp — iMahesh
 https://commons.wikimedia.org/wiki/File:Front_Elevation_of_Basilica_of_Bom_Jesus.jpg
 https://creativecommons.org/licenses/by-sa/4.0/
+
+Explorer covers • resized, cropped and converted to WebP. Derivatives retain the indicated licences.
+
+Chennai — Srinivasan G · CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+https://commons.wikimedia.org/wiki/File:Kapaleeswarar_Temple%2C_Mylapore%2C_Chennai.jpg
+
+Kochi — Kno-Biesdorf · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:07.10.2007_Sunset_at_Kochi-Fishernets.jpg
+
+Munnar — Kondephy · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Munnar_Overview.jpg
+
+Ooty — Vinayaraj · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Ooty_lake.jpg
+
+Mysuru — Rithwik · Public domain
+https://commons.wikimedia.org/wiki/File:Chamundeshwari_Temple_Mysore.jpg
+
+Hampi — iMahesh · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Wide_angle_of_Galigopuram_of_Virupaksha_Temple%2C_Hampi_%2804%29_%28cropped%29.jpg
+
+Tirupati — Nikhilb239 · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Tirumala_090615.jpg
+
+Pondicherry — Karthik Easvur · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Pondicherry-Rock_beach_aerial_view.jpg
+
+Delhi — Pinakpani · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Kartavya_Path_in_the_evening_in_New_Delhi_01.jpg
+
+Agra — Yann ( talk ) · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Taj_Mahal%2C_Agra%2C_India.jpg
+
+Manali — Shameer Thajudeen · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Mountains%2C_Manali%2C_Himachal_Pradesh.jpg
+
+Shimla — Navneet Sharma · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Landscape_of_Shimla_%2C_Himachal_Pradesh.jpg
+
+Rishikesh — Asis K. Chatterjee · CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+https://commons.wikimedia.org/wiki/File:Ramjhula_-_bridge_over_the_Ganga.jpg
+
+Varanasi — Vyacheslav Argenberg · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+https://commons.wikimedia.org/wiki/File:Varanasi%2C_India%2C_Ghats%2C_Cremation_ceremony_in_progress.jpg
+
+Ladakh — Anirvan Shukla · CC BY-SA 3.0 https://creativecommons.org/licenses/by-sa/3.0/
+https://commons.wikimedia.org/wiki/File:Leh_City_seen_from_Shanti_Stupa.JPG
+
+Mumbai — A.Savin · FAL https://artlibre.org/licence/lal/en/
+https://commons.wikimedia.org/wiki/File:Mumbai_03-2016_30_Gateway_of_India.jpg
+
+Jaipur — Chainwit. · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:East_facade_Hawa_Mahal_Jaipur_from_ground_level_%28July_2022%29_-_img_01.jpg
+
+Udaipur — Geri from Biel/Bienne, Schweiz · CC BY-SA 2.0 https://creativecommons.org/licenses/by-sa/2.0/
+https://commons.wikimedia.org/wiki/File:Evening_view%2C_City_Palace%2C_Udaipur.jpg
+
+Darjeeling — benjamin chia · CC BY 2.0 https://creativecommons.org/licenses/by/2.0/
+https://commons.wikimedia.org/wiki/File:Darjeeling-panoramic.jpg
+
+Shillong — ANKAN · CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/
+https://commons.wikimedia.org/wiki/File:Laitlum_Canyon_%283%29.jpg

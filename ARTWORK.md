@@ -31,3 +31,7 @@ The homepage combines the five original illustrations above with ten photographs
 | Visakhapatnam | Rushikonda Beach and Kailasagiri |
 | Bengaluru | Cubbon Park and Bengaluru Palace |
 | Goa | Fort Aguada and the Basilica of Bom Jesus |
+
+### Expanded destination explorer
+
+Twenty additional Wikimedia Commons photographs are bundled locally for Chennai through Shillong. The app loads them lazily outside the cinematic homepage. The [photo credits](public/images/postcards/credits.txt) list authors, source pages and the licence for each resized WebP cover.

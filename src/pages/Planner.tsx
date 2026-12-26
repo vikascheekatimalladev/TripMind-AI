@@ -1,3 +1,5 @@
+import { Choice, Dates } from '../components/Fields'
+import { shift, rates, count, modes, rooms, transport, diets, transferCost } from '../ai/options'
 import { useState } from 'react'
 import {
   Leaf,
@@ -31,23 +33,37 @@ const icons: Record<string, typeof Leaf> = {
 export default function Planner({
   initial,
   generate,
+  editing,
 }: {
+  editing?: boolean
   initial: Preferences
   generate: Generate
 }) {
   const [p, set] = useState(initial)
   const update = (values: Partial<Preferences>) => set({ ...p, ...values })
-  const { starts, stay } = destinations[p.city]
+  const { starts, attractions } = destinations[p.city]
+  const cost = rates(p),
+    n = count(p)
   const { Meals, Stay } = fixedCosts(p)
   const changeCity = (city: City) => {
     const interests = p.interests.filter((t) => interestsFor(city).includes(t))
-    update({ city, base: 0, interests: interests.length ? interests : defaults(city).interests })
+    update({
+      city,
+      base: 0,
+      must: [],
+      exclude: [],
+      rates: undefined,
+      interests: interests.length ? interests : defaults(city).interests,
+    })
   }
   return (
     <div className="wrap page">
       <h1>Plan your trip</h1>
       <p className="muted mt-2 mb-7">
-        Tell us how you like to travel. We’ll put together a day-by-day itinerary.
+        Build a day-by-day itinerary. Unsure where to go?{' '}
+        <a className="accent font-semibold" href="#find">
+          Find my destination →
+        </a>
       </p>
       <div className="grid lg:grid-cols-[1.75fr_1fr] items-start gap-6">
         <form
@@ -77,7 +93,7 @@ export default function Planner({
               </select>
             </label>
             <label>
-              Total budget (INR)
+              Total budget (INR) · whole group
               <div className="relative">
                 <IndianRupee size={17} className="field-icon" />
                 <input
@@ -97,7 +113,12 @@ export default function Planner({
                 <select
                   className="indent-icon"
                   value={p.days}
-                  onChange={(e) => update({ days: +e.target.value })}
+                  onChange={(e) =>
+                    update({
+                      days: +e.target.value,
+                      end: p.start ? shift(p.start, +e.target.value - 1) : undefined,
+                    })
+                  }
                 >
                   {Array.from({ length: 7 }, (_, i) => (
                     <option value={i + 1} key={i}>
@@ -107,7 +128,108 @@ export default function Planner({
                 </select>
               </div>
             </label>
+            <Dates
+              start={p.start}
+              days={p.days}
+              change={(start, days) =>
+                update({ start, days, end: start ? shift(start, days - 1) : undefined })
+              }
+            />
+            <Choice
+              label="Group type"
+              options={modes}
+              value={p.group ?? 'Solo'}
+              onChange={(group) =>
+                update({
+                  group,
+                  travellers:
+                    group === 'Solo' ? 1 : group === 'Couple' ? 2 : Math.max(2, n === 1 ? 4 : n),
+                })
+              }
+            />
+            <label>
+              Travellers
+              <input
+                required
+                min={1}
+                max={20}
+                type="number"
+                value={n || ''}
+                onChange={(e) => {
+                  const travellers = +e.target.value
+                  update({
+                    travellers,
+                    group:
+                      travellers <= 1
+                        ? 'Solo'
+                        : travellers === 2 &&
+                            (!p.group || p.group === 'Solo' || p.group === 'Couple')
+                          ? 'Couple'
+                          : p.group === 'Family'
+                            ? 'Family'
+                            : 'Friends',
+                  })
+                }}
+              />
+            </label>
+            <Choice
+              label="Accommodation"
+              options={Object.keys(rooms) as (keyof typeof rooms)[]}
+              value={p.stay ?? 'Standard'}
+              onChange={(stay) => {
+                const custom = { ...p.rates }
+                delete custom.room
+                update({ stay, rates: custom })
+              }}
+            />
+            <Choice
+              label="Local transport"
+              options={Object.keys(transport) as (keyof typeof transport)[]}
+              value={p.transport ?? 'Local cab'}
+              onChange={(transport) => {
+                const custom = { ...p.rates }
+                delete custom.km
+                update({ transport, rates: custom })
+              }}
+            />
+            <label>
+              Starting city · optional
+              <select
+                value={p.origin ?? ''}
+                onChange={(e) => {
+                  const custom = { ...p.rates }
+                  delete custom.transfer
+                  update({
+                    origin: (e.target.value || undefined) as City | undefined,
+                    rates: custom,
+                  })
+                }}
+              >
+                <option value="">Local costs only</option>
+                {cities.map((c) => (
+                  <option key={c}>{c}</option>
+                ))}
+              </select>
+            </label>
+            <Choice
+              label="Dietary preference"
+              options={diets}
+              value={p.diet ?? diets[0]}
+              onChange={(diet) => update({ diet })}
+            />
           </div>
+          <label className="flex gap-2 items-center">
+            <input
+              type="checkbox"
+              checked={!!p.access}
+              onChange={(e) => update({ access: e.target.checked })}
+            />
+            I need step-free access
+          </label>
+          <p className="text-sm muted">
+            Diet and access preferences add reminders only. Step-free routes, menus, opening hours
+            and transport availability are unverified. Confirm directly before travel.
+          </p>
           <fieldset>
             <legend>
               Travel interests <span className="muted font-normal"> · Select one or more</span>
@@ -157,7 +279,53 @@ export default function Planner({
               ))}
             </div>
           </fieldset>
+          <details className="line-top">
+            <summary>
+              Must-visit &amp; excluded stops · {p.must?.length ?? 0} required,{' '}
+              {p.exclude?.length ?? 0} excluded
+            </summary>
+            <p className="muted text-sm my-3">
+              Required stops stay locked until you unlock them. Exclusions prevent visits but a
+              simulated path may pass through.
+            </p>
+            {attractions.map((a, i) => {
+              const id = i + 1
+              return (
+                <label className="flex items-center justify-between gap-3 py-1" key={a.name}>
+                  {a.name}
+                  <select
+                    className="compact !w-32 shrink-0"
+                    value={
+                      p.must?.includes(id)
+                        ? 'Must visit'
+                        : p.exclude?.includes(id)
+                          ? 'Exclude'
+                          : 'Flexible'
+                    }
+                    onChange={(e) => {
+                      const must = p.must?.filter((x) => x !== id) ?? [],
+                        exclude = p.exclude?.filter((x) => x !== id) ?? []
+                      if (e.target.value === 'Must visit') must.push(id)
+                      if (e.target.value === 'Exclude') exclude.push(id)
+                      update({ must, exclude })
+                    }}
+                  >
+                    <option>Flexible</option>
+                    <option>Must visit</option>
+                    <option>Exclude</option>
+                  </select>
+                </label>
+              )
+            })}
+          </details>
           {!p.interests.length && <p role="alert">Choose at least one interest to continue.</p>}
+          {editing && (
+            <p className="notice">
+              {p.city === initial.city
+                ? 'Generating again replaces this schedule. Use Edit stops on the itinerary to preserve manual choices.'
+                : 'Changing the destination creates a separate draft.'}
+            </p>
+          )}
           <button className="btn primary w-full" disabled={!p.interests.length}>
             <Sparkles size={18} />
             Generate itinerary
@@ -165,7 +333,7 @@ export default function Planner({
         </form>
         <aside className="panel overflow-hidden !p-0">
           <div className="relative">
-            <img src={photo(p.city)} alt="" className="w-full h-48 object-cover" />
+            <img src={photo(p.city)} alt="" loading="lazy" className="w-full h-48 object-cover" />
             <h2 className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/70 to-transparent p-5 pt-10 text-white flex items-center gap-2">
               <MapPin />
               {p.city}
@@ -173,20 +341,27 @@ export default function Planner({
           </div>
           <div className="p-6 space-y-4 text-sm">
             <h3>Estimated essentials</h3>
+            <p>Budget per traveller · {money(p.budget / Math.max(n, 1))}</p>
             <p className="flex justify-between">
-              Meals · ₹350/day <strong>{money(Meals)}</strong>
+              Return fares <strong>{money(transferCost(p))}</strong>
             </p>
             <p className="flex justify-between">
-              Stay · {money(stay)}/night <strong>{money(Stay)}</strong>
+              Meals · {money(cost.meal)}/day each <strong>{money(Meals)}</strong>
+            </p>
+            <p className="flex justify-between">
+              Stay · {Math.ceil(n / 2)} room(s) <strong>{money(Stay)}</strong>
             </p>
             <p className="flex justify-between line-top">
-              For travel &amp; entry{' '}
-              <strong className="accent">{money(Math.max(0, p.budget - Stay - Meals))}</strong>
+              For local travel &amp; entry{' '}
+              <strong className="accent">
+                {money(Math.max(0, p.budget - Stay - Meals - transferCost(p)))}
+              </strong>
             </p>
             <p className="muted flex gap-2">
               <Info size={17} className="shrink-0 mt-0.5" />
-              Estimates for one traveller. Each day starts at 9 AM and returns to your starting
-              point. Travel to the destination is excluded.
+              Estimates for {n} {n === 1 ? 'traveller' : 'travellers'}. Each day starts at 9 AM and
+              returns to your starting point. Intercity time is excluded. The optional return fare
+              uses ₹4 per straight-line kilometre per person, both ways combined.
             </p>
           </div>
         </aside>

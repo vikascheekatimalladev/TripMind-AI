@@ -4,7 +4,7 @@ A Fundamentals of Artificial Intelligence mini-project built with React and Type
 
 ## Abstract
 
-TripMind AI generates a day-by-day travel itinerary for one person in Hyderabad, Vijayawada, Visakhapatnam, Bengaluru or Goa. The user chooses a local starting point, a total INR budget, the number of days, interests and a pace. A weighted graph represents possible routes. A* finds short paths between locations, and a greedy planner selects visits under time and budget constraints. The comparison page runs A* and Uniform Cost Search (UCS) on the same endpoints and displays their actual search traces.
+TripMind AI generates a day-by-day travel itinerary for 1–20 travellers across 25 Indian destinations. A weighted destination recommender helps users compare options before planning. The user chooses a local starting point, a total INR budget, the number of days, interests and a pace. A weighted graph represents possible routes. A* finds short paths between locations, and a greedy planner selects visits under time and budget constraints. The comparison page runs A* and Uniform Cost Search (UCS) on the same endpoints and displays their actual search traces.
 
 **Scope of the results.** Distances, coordinates, available connections, prices and travel times are estimates or simulations for coursework. The shortest-path guarantee applies to individual legs of the model graph. The full itinerary is a heuristic recommendation.
 
@@ -29,7 +29,7 @@ npm ci
 npm run dev
 ```
 
-Open the local address printed by Vite, usually `http://localhost:5173`. For a separate TypeScript check, run `npx tsc --noEmit`. The initial installation downloads the npm dependencies. Fonts, illustrations, data and application code are bundled locally. After installation the app can be demonstrated without an internet connection using the local server.
+Open the local address printed by Vite, usually `http://localhost:5173`. For a separate TypeScript check, run `npx tsc --noEmit`. The initial installation downloads the npm dependencies. Fonts, illustrations, data and application code are bundled locally. After installation the core planner, expense tools, itinerary editor, graph, checklists and local saves work on the local server without internet access. Geographic tiles and new forecasts need a network connection.
 
 | Command | Purpose |
 | --- | --- |
@@ -53,16 +53,27 @@ Choose **Start Planning** or **Trip Planner** at any time to skip the introducti
 
 The homepage loads separately from the planner. One GSAP ScrollTrigger pins the stage and maps native scroll progress to CSS 3D transforms on the same 15 cards. The cards move from a scattered layout through a rotating ring, a tilted mosaic and a destination stack. The selected card expands to fill the screen. Reduced motion disables idle drift and mouse parallax, limits rotation and follows scroll directly. The homepage uses a cinematic dark background in both themes. The functional pages use the selected light or dark theme.
 
+## Planning workflow
+
+1. **Explore** searches by destination, state or attraction. Filter by region, category, interest and three-day local cost for a solo traveller. Select up to three places to compare. The comparison panel includes the selected starting city and travel allowance. The initial profile uses Hyderabad, three days and ₹10,000 per person.
+2. **Find my destination** collects the origin, group, dates or days, climate preference, pace, interests and individual budget. Press **Rank destinations** after changing inputs. Inspect the score components and the cost of a sample schedule. **Plan** carries the matched interests, dates and group budget into the planner. If the catalogue has no matching tag for a place, the planner starts with all available tags.
+3. **Trip Planner** accepts a whole-group budget in INR. A local starting point is the daily base. An optional starting city adds a simulated return fare. Select a travel mode, accommodation and transport. Mark must-visit or excluded attractions. Dates are inclusive. No opening hours are assumed.
+4. **Edit stops** allows dragging within a day, moving by arrows, transferring to another day, replacing, adding, locking or removing. A lock requires inclusion. A destination can be crossed as an intermediate graph node without counting as a visit. Invalid edits leave the previous trip intact. **Reoptimize all days** tries every order of the current visits within each day, retaining shorter feasible routes.
+5. **Trip expenses** separates planned amounts from recorded purchases. Change unit rates to reprice the plan or log an actual expense for one traveller or for everyone. A shared bill is divided equally to the paise, with any remainder assigned one paise at a time in traveller order. Actual spending can exceed the budget. Its remaining balance is shown separately.
+6. Select **Geographic map** for numbered pins and simulated paths. The default **AI graph** remains available offline. Choose **Get forecast** for dated trips. Forecast advice is optional and leaves the schedule unchanged. Add or tick packing items on the itinerary.
+
 ## Saving and printing an itinerary
 
 **Save trip** keeps an itinerary in LocalStorage on this device. To make a portable copy, open a new or saved itinerary and select **Print / PDF**. Select **Save as PDF** in the browser print dialog, or choose a printer. On macOS the system dialog also offers a PDF menu. All days are included, regardless of the active dashboard tab. The print view uses a light background and includes the base, journey and visit times, returns, stop explanations and budget breakdown. The interactive graph and chart remain in the app.
+
+Saved itineraries update automatically after successful edits. **Edit** regenerates the schedule for the same destination under its current ID. Changing the city creates a new draft. **Regenerate** creates a separate suggestion when the schedule changes. Duplicate a trip before experimenting to preserve the original. **Saved Trips** supports renaming, duplication, deletion with confirmation and JSON import. **Export JSON** includes preferences, actual expenses and the checklist. Treat these files as private. Import one trip per file, up to 2 MB. A new ID is assigned and the route and estimated totals are recalculated from validated node IDs. The existing `tripmind.trips.v1` key and original attraction order are retained. Older trips without group settings default to solo rates.
 
 ## Stack and architecture
 
 | Layer | Technology and role |
 | --- | --- |
 | UI | React, TypeScript, Tailwind CSS, Lucide React, Framer Motion, GSAP and ScrollTrigger |
-| Views | Recharts expense chart and an interactive SVG node-link diagram |
+| Views | Recharts expense chart, Leaflet map and an interactive SVG node-link diagram |
 | Logic | Pure TypeScript graph construction, search and planning modules |
 | Data | Local JSON for travel information and LocalStorage for saved trips and theme |
 | Tooling | Vite, TypeScript compiler, Node test runner |
@@ -77,11 +88,18 @@ Local JSON ──► weighted graph ─────────► A* ──┘
 
 | File | What to explain |
 | --- | --- |
-| [destinations.json](src/data/destinations.json) | Knowledge base with 50 attractions, three starting points per destination and nightly rates |
+| [destinations.json](src/data/destinations.json) | Knowledge base with 250 attractions, three starting points per destination and nightly rates |
 | [graph.ts](src/ai/graph.ts) | Haversine distance and weighted adjacency lists |
 | [search.ts](src/ai/search.ts) | Frontier, relaxation, parent links, expansion trace and benchmark |
 | [planner.ts](src/ai/planner.ts) | Preferences, state transitions, feasibility checks, scoring and daily totals |
-| [main.tsx](src/main.tsx) | Hash navigation, theme, draft and saved trip state |
+| [main.tsx](src/main.tsx) | Hash navigation, theme and draft state |
+| [Workspace.tsx](src/Workspace.tsx) | Lazy-loaded catalogue, planning, comparison and storage workspace |
+| [recommend.ts](src/ai/recommend.ts) | Preference scoring and reference schedules |
+| [options.ts](src/ai/options.ts) and [expenses.ts](src/ai/expenses.ts) | Date checks, group costs, rates and bill splitting |
+| [travel.ts](src/ai/travel.ts) | Forecast window, weather guidance and packing rules |
+| [storage.ts](src/ai/storage.ts) | Validation and reconstruction of saved or imported trips |
+| [GeoMap.tsx](src/components/GeoMap.tsx) | On-demand Leaflet map with OpenStreetMap attribution |
+| [expanded.test.mjs](tests/expanded.test.mjs) | Catalogue, recommendations, editing, expenses, dates and persistence tests |
 | [pages](src/pages/) | Home, planner, itinerary, comparison, saved trips and project explanation |
 | [TripPrint.tsx](src/components/TripPrint.tsx) | Print-only itinerary for all days, using the same trip and explanations as the dashboard |
 | [Homepage animation](src/story/animate.ts) | Pose interpolation, depth, scroll progress, pointer movement and cleanup |
@@ -99,7 +117,31 @@ The graph has 11 nodes for a selected destination and base. Node 0 is the base. 
 
 The network view spreads crowded markers apart. Its displayed pixel lengths are schematic. Calculations always use the original coordinates and edge weights.
 
+## Data sources and network use
+
+- The catalogue covers Hyderabad, Vijayawada, Visakhapatnam, Bengaluru, Goa, Chennai, Kochi, Munnar, Ooty, Mysuru, Hampi, Tirupati, Pondicherry, Delhi, Agra, Manali, Shimla, Rishikesh, Varanasi, Ladakh (Leh area), Mumbai, Jaipur, Udaipur, Darjeeling and Shillong. The cinematic opening uses only the original five. Catalogue images load lazily and the full dataset is outside the homepage bundle.
+- The five original city datasets were retained. Of the 250 attraction pins, 142 carry a source link to the relevant English [Wikivoyage](https://en.wikivoyage.org/) destination article, including [Munnar](https://en.wikivoyage.org/wiki/Munnar), [Hampi](https://en.wikivoyage.org/wiki/Hampi) and [Leh](https://en.wikivoyage.org/wiki/Leh). These listing coordinates are credited to the respective Wikivoyage contributors under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The remaining 108 are approximate reference pins. The catalogue contains independently written descriptions and simulated planning values. Source links indicate provenance. All pins can differ from actual entrances. No point has been field surveyed for this project.
+- Fees, access costs, visit lengths, lodging, climate classes, indoor labels and group preferences are estimates or heuristics. Access is marked unverified. Dietary and step-free preferences produce reminders only. Verify routes, accessibility, seasonal restrictions, altitude requirements, permits and opening times independently.
+- [Leaflet](https://leafletjs.com/) requests visible tiles from [OpenStreetMap](https://www.openstreetmap.org/copyright) only when a map is opened. The app keeps browser caching, visible credits and the default browser referrer. It has no bulk downloader or offline tile cache. Follow the [tile usage policy](https://operations.osmfoundation.org/policies/tiles/) and arrange a suitable provider for heavier deployments. Lines connect graph points and cannot provide turn-by-turn directions.
+- [Open-Meteo forecasts](https://open-meteo.com/en/docs) are requested on demand using the selected base coordinates and eligible dates in India, from today through day 15. Attribution follows [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). This coursework uses the [non-commercial free API](https://open-meteo.com/en/terms). The browser contacts those providers directly. No trip file is uploaded. Missing data or network failure produces a message. Heat of 35 °C or above or peak rain probability of at least 50% favours indoor ideas. Other forecasts show outdoor ideas. The app suggests up to two unscheduled, non-excluded places when available.
+- Packing rules use destination geography, climate, duration, scheduled activities, group, pace, diet and access needs. Saved trips retain checked and custom items.
+
 ## Algorithms
+
+### Weighted destination recommendation
+
+For each city the program generates a reference itinerary with a generous ceiling and the requested pace. This avoids making an expensive city appear cheap by dropping nearly every stop. A user can still request a shorter or tighter plan. The five components are rounded individually.
+
+| Signal | Maximum | Calculation |
+| --- | ---: | --- |
+| Budget | 30 | Multiply 30 by the smaller of 1 and the squared ratio of personal budget to estimated cost per person |
+| Interests | 30 | Share of requested interests covered by scheduled stops |
+| Climate | 15 | 15 for any or exact match, 7 for neighbouring bins, 0 otherwise. November–February uses a cooler northern-region rule |
+| Duration | 15 | Scheduled visits divided by the smaller of 10 and days times the pace limit |
+| Group | 10 | Share of visits tagged with at least one interest associated with the group profile |
+
+A score is a preference match, not a probability. Ties prefer the lower per-person estimate. Solo and couple use one and two travellers respectively. Friends and family use four for ranking and are editable during planning. The group rules associate solo trips with culture, spirituality or food, couples with nature, beaches or heritage, families with culture, nature or heritage and friends with adventure, food, shopping or beaches. These assumptions are subjective.
+
 
 ### Distance and A* Search
 
@@ -138,7 +180,9 @@ These weights are design choices. They give matching interests a substantial adv
 
 **Why this stop?** uses the same intersection of interest tags as the scoring function. When there is no match, the explanation labels the visit as an extra stop that fits the pace. Each explanation adds the incoming ride to the visit duration and adds the fare to the ticket cost. The return journey is listed separately. A stop can have a different primary category from its matching interest tags.
 
-**Regenerate** rotates each day's first choice among up to three high-ranking options matching at least as many tags as the top-scored choice. Later stops are recalculated. If the same schedule is found, the app explains how to change the inputs. No itinerary or benchmark result is stored in the algorithm as an answer.
+With no required stops, **Regenerate** rotates each day's first choice among up to three high-ranking options matching at least as many tags as the top-scored choice. Later stops are recalculated. If the same schedule is found, the app explains how to change the inputs. No itinerary or benchmark result is stored in the algorithm as an answer.
+
+**Required visits.** With locks, the algorithm starts with the longest standalone required outings, then considers optional stops in descending interest order. For each stop it tests all day and insertion positions. It minimizes total estimated cost plus twice the travel minutes plus a 150-point penalty per stop on the target day. Each insertion includes the return leg and all fixed costs. If a required stop fails, generation stops with an explanation. Greedy insertion can miss feasible arrangements. Manual edits recompute all days. The separate within-day optimizer checks up to 5! = 120 permutations per day, preserving day assignments and constraints.
 
 ## Budget and time assumptions
 
@@ -148,20 +192,20 @@ These weights are design choices. They give matching interests a substantial adv
 | Balanced | 7 hours | 3 |
 | Adventurous | 10 hours | 5 |
 
-- The budget covers one person for 1–7 days. Reserve ₹350 per day for meals and the destination's nightly estimate for `days − 1` nights.
+- The budget covers 1–20 people for 1–7 days. Meals default to ₹350 per person per day. Shared rooms hold two people, rounded up. Stay uses `days − 1` nights at 70%, 100% or 200% of the listed room rate for Budget, Standard or Premium respectively. A selected origin adds ₹4 per person per one-way great-circle kilometre as a combined round-trip allowance. No intercity time is scheduled.
 - A nonzero travel leg takes `ceil(distance × 60 / 24) + 5` minutes, assuming 24 km/h and five minutes of transfer time.
-- A leg costs `ceil(distance × 12)` rupees plus the destination attraction's access charge. The base has no access charge. Entry is paid separately.
+- The per-unit fare is `ceil(km × rate)` plus the attraction access charge. Local cab and private car rates default to ₹12 and ₹18 per km per vehicle with four people per vehicle. Public transit uses ₹4 per km per passenger. The base has no access charge. Entry is per traveller. The expense panel can override meal, room, local rate, entry percentage and return fare estimates.
 - The planner converts each graph path distance to integer metres before rounding time and fares. At 24 km/h the speed is 400 metres per minute. This avoids adding an extra minute at floating-point boundaries.
 - For example, a simulated 4 km leg takes 15 minutes. With a ₹20 access charge and ₹25 ticket it costs ₹93 before the return journey.
 - If no outing fits, the app reports the time issue or the minimum required budget. A partial trip may contain free days. Preferred interests are soft goals, and the dashboard warns if none match.
 
 ## Testing
 
-The 18 automated tests run with `npm test`.
+The 67 automated tests run with `npm test`.
 
-- **Shortest paths.** Floyd–Warshall independently computes the distance for each of 121 ordered node pairs on each of 15 destination/base graphs. Both searches are checked against all 1,815 pairs, including identical endpoints. Tests verify reconstructed routes, expansion costs, frontier membership and the heuristic’s admissibility and edge-by-edge consistency.
+- **Shortest paths.** Floyd–Warshall independently computes the distance for each of 121 ordered node pairs on each of 75 destination/base graphs. Both searches are checked against all 9,075 pairs, including identical endpoints. Tests verify reconstructed routes, expansion costs, frontier membership and the heuristic’s admissibility and edge-by-edge consistency.
 - **Benchmarks.** An instrumented adjacency list counts the execution of one trace plus 1,000 measured searches per algorithm. The test changes an edge weight and checks that the measured path cost and distance respond. The timing check uses the actual elapsed time, with no target speed or expected winner.
-- **Schedules.** The matrix covers five cities, three bases per city, three paces, durations from one to seven days, four interest profiles and four budget cases. For each profile the test computes the minimum using UCS. It checks rejection at ₹1 below the minimum, then checks schedules at the minimum, ₹1,000 above and ₹20,000 above. That gives 5,040 cases, comprising 1,260 expected rejections and 3,780 schedules. For each schedule the test reconstructs distance from edges and independently checks times, fees, the return to base, unique visits and total cost.
+- **Schedules.** The matrix covers 25 destinations, three bases per city, three paces, durations from one to seven days, four interest profiles and four budget cases. For each profile the test computes the minimum using UCS. It checks rejection at ₹1 below the minimum, then checks schedules at the minimum, ₹1,000 above and ₹20,000 above. That gives 25,200 cases, comprising 6,300 expected rejections and 18,900 schedules. For each schedule the test reconstructs distance from edges and independently checks times, fees, the return to base, unique visits and total cost.
 - **Edge cases.** Tests cover input validation, an exact daily time limit and an overrun, partial trips, regeneration, disconnected goals, a missing return path and matched versus extra stops. Normal graphs are connected by construction, so the disconnected cases use modified test graphs.
 
 ### Browser checks for a demonstration
@@ -170,11 +214,11 @@ Use **Saved Trips** to reopen a saved itinerary after refreshing, then check Edi
 
 ## Limitations and future enhancements
 
-- The graph simulates local connections. Check real travel conditions, prices, access, hours and seasonal closures before travelling. Arrival in the destination, shopping and optional activities are excluded.
+- The graph simulates local connections. Check real travel conditions, prices, access, hours and seasonal closures before travelling. Intercity travel time, shopping and optional activities are excluded.
 - The model has no explicit meal breaks or opening windows. Add verified time windows, transit schedules and rest requirements in a future version.
 - Greedy planning is fast and explainable but can miss a better combination. Compare it with backtracking, dynamic programming or a local route improvement method in a larger project.
-- Saved trips remain in one browser profile. Clearing site data deletes them. Unsaved drafts last only in the active app session. A future export feature could move trips between devices.
-- The five cover images are AI-generated illustrations. The ten additional photographs are locally bundled with [credits and licences](public/images/postcards/credits.txt). See [artwork notes](ARTWORK.md).
+- Saved trips remain in one browser profile. Clearing site data deletes them. Unsaved drafts last only in the active app session. Export a JSON copy before clearing browser data.
+- The five original cover images are AI-generated illustrations. The 30 additional photographs are locally bundled with [credits and licences](public/images/postcards/credits.txt). See [artwork notes](ARTWORK.md).
 
 ## Important viva questions and answers
 
@@ -188,7 +232,7 @@ Use **Saved Trips** to reopen a saved itinerary after refreshing, then check Edi
 
 **5. Why can the searches return different routes with the same cost?** Multiple shortest paths can tie. A different expansion order can find a different equal-cost parent chain.
 
-**6. Is the full trip optimal?** Only each searched leg has a shortest-path guarantee in the simulated graph. The planner commits greedily and does not enumerate every permutation.
+**6. Is the full trip optimal?** Only each searched leg has a shortest-path guarantee in the simulated graph. The planner commits greedily. The optional optimizer enumerates orders within a day, keeping day assignments fixed.
 
 **7. How is overspending prevented?** Fixed costs are reserved first. Each prospective visit must fit together with its incoming fare, entry and a route back. The committed total is updated after each action.
 
@@ -203,3 +247,14 @@ Use **Saved Trips** to reopen a saved itinerary after refreshing, then check Edi
 **12. How can we tell the comparison is live?** Changing an endpoint reruns both searches. The expansion count comes from the trace, the path follows recorded parent links and a browser timer measures repeated executions. Running the same comparison again may give a different time while keeping the same path.
 
 **13. What happens if a destination cannot be reached?** A search that exhausts its frontier returns an empty path and infinite cost. The planner skips attractions lacking a round trip and reports a problem if none remain.
+
+
+**14. Why price a reference trip?** Estimating a normal schedule before applying the user budget reveals how much the intended activities would cost. The final planner enforces the budget.
+
+**15. What happens after a drag?** The editor proposes an ordered list of node IDs. A* reconstructs the legs and the scheduler recomputes arrivals, returns, time and group costs. The editor keeps the old order if validation fails.
+
+**16. Why can the map and graph look different?** The map plots geographic coordinates. The schematic separates nearby nodes for clarity. Both use the same simulated edge sequence.
+
+**17. What kind of AI is the packing assistant?** It applies explicit if–then rules to known trip facts. For example, an itinerary containing a beach adds a towel and sandals.
+
+**18. Why are actual expenses separate?** The hard budget is a planning constraint. The ledger records what was spent, including overruns, so it can reveal differences from the estimate.

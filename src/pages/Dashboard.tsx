@@ -1,3 +1,10 @@
+import { lazy, Suspense, useMemo } from 'react'
+import { Editor, type Tools } from '../components/Editor'
+import { exportTrip } from '../ai/storage'
+import Expenses from '../components/Expenses'
+const TravelKit = lazy(() => import('../components/TravelKit'))
+const GeoMap = lazy(() => import('../components/GeoMap'))
+import { ticket, count, shift } from '../ai/options'
 import { useState } from 'react'
 import { PieChart, Pie, Tooltip, ResponsiveContainer } from 'recharts'
 import {
@@ -67,11 +74,13 @@ function Budget({ trip }: { trip: Trip }) {
 
 export default function Dashboard({
   trip,
+  update,
   saved,
   save,
   generate,
 }: {
   trip: Trip
+  update: Tools['update']
   saved: boolean
   save: () => void
   generate: Generate
@@ -81,10 +90,17 @@ export default function Dashboard({
   const [segment, inspect] = useState(-1)
   const { city, base, budget, pace, interests } = trip.settings
   const { attractions, starts } = destinations[city]
-  const graph = makeGraph(city, base)
+  const [geo, show] = useState(false)
+  const change = (next: Trip) => {
+    inspect(-1)
+    update(next)
+  }
+  const graph = useMemo(() => makeGraph(city, base), [city, base])
   const day = trip.days[index]
-  const legs = [...day.visits.map((v) => v.leg), day.back]
-  const path = segment < 0 ? [0, ...legs.flatMap((l) => l.path.slice(1))] : legs[segment].path
+  const path = useMemo(() => {
+    const legs = [...day.visits.map((v) => v.leg), day.back]
+    return segment < 0 ? [0, ...legs.flatMap((l) => l.path.slice(1))] : legs[segment].path
+  }, [day, segment])
   const legRow = (l: Leg, i: number) => (
     <button
       className="leg"
@@ -108,7 +124,12 @@ export default function Dashboard({
             <p className="accent font-semibold text-sm mb-2">
               {trip.days.length} day{trip.days.length === 1 ? '' : 's'} · {pace} pace
             </p>
-            <h1>{city} itinerary</h1>
+            <h1>{trip.title || city + ' itinerary'}</h1>
+            <p className="muted mt-2">
+              {city} · {count(trip.settings)}{' '}
+              {count(trip.settings) === 1 ? 'traveller' : 'travellers'}{' '}
+              {trip.settings.start && ' · ' + trip.settings.start + ' – ' + trip.settings.end}
+            </p>
             <p className="mt-2 muted">{interests.join(' · ')}</p>
           </div>
           <div className="relative flex gap-2 flex-wrap">
@@ -119,6 +140,9 @@ export default function Dashboard({
                 <span>{city} · IN</span>
               </div>
             )}
+            <button className="btn" onClick={() => exportTrip(trip)}>
+              Export JSON
+            </button>
             <a className="btn" href={'#edit/' + trip.id}>
               <Pencil size={16} />
               Edit
@@ -147,6 +171,15 @@ export default function Dashboard({
             </button>
           </div>
         </div>
+        <p className="text-sm muted mt-4">
+          {saved
+            ? 'Changes save automatically in this browser.'
+            : 'Save this trip to keep changes after refresh.'}{' '}
+          {trip.settings.diet &&
+            trip.settings.diet !== 'No preference' &&
+            ' · ' + trip.settings.diet}{' '}
+          {trip.settings.access && ' · Verify step-free access at each stop.'}
+        </p>
         {trip.warning && <p className="notice mt-5">{trip.warning}</p>}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-6">
           {[
@@ -181,6 +214,10 @@ export default function Dashboard({
                 </button>
               ))}
             </div>
+            {trip.settings.start && (
+              <p className="mb-3 accent">{shift(trip.settings.start, index)}</p>
+            )}
+            <Editor key={index} trip={trip} update={change} index={index} />
             {!day.visits.length ? (
               <p className="muted">
                 Free day. Adjust your budget or pace to try fitting in more visits.
@@ -210,11 +247,12 @@ export default function Dashboard({
                           <p className="muted text-sm mt-1">{a.description}</p>
                           <p className="text-sm mt-2">
                             <strong className="accent">Why this stop? </strong>
+                            {trip.settings.must?.includes(node) && 'Locked must-visit. '}
                             {selectionReason(trip.settings, a, leg)}
                           </p>
                           <p className="text-sm mt-2">
                             {a.category} · {duration(a.minutes)} ·{' '}
-                            {a.fee ? money(a.fee) + ' entry' : 'Free entry'}
+                            {money(ticket(trip.settings, a.fee)) + ' est. group entry'}
                           </p>
                         </div>
                       </div>
@@ -240,18 +278,32 @@ export default function Dashboard({
                     </button>
                   )}
                 </div>
-                <Network
-                  key={index + '-' + segment}
-                  graph={graph}
-                  path={path}
-                  start={path[0]}
-                  stops={day.visits.map((v) => v.node)}
-                />
+                <div className="flex flex-wrap gap-2 mb-4">
+                  <button className="option" aria-pressed={!geo} onClick={() => show(false)}>
+                    AI graph
+                  </button>
+                  <button className="option" aria-pressed={geo} onClick={() => show(true)}>
+                    Geographic map
+                  </button>
+                </div>
+                {geo ? (
+                  <Suspense fallback={<p>Loading map…</p>}>
+                    <GeoMap key={index} trip={trip} graph={graph} path={path} index={index} />
+                  </Suspense>
+                ) : (
+                  <Network
+                    key={index + '-' + segment}
+                    graph={graph}
+                    path={path}
+                    start={path[0]}
+                    stops={day.visits.map((v) => v.node)}
+                  />
+                )}
                 <p className="muted text-sm mt-4">
                   {path.map((n) => graph.points[n].name).join(' → ')}
                 </p>
                 <p className="text-xs muted mt-2">
-                  S = base · Numbers = visits · Dots = other nodes, including pass-throughs
+                  Simulated paths · S = base · Numbers = visits · Graph dots = other nodes
                 </p>
                 <a
                   href={
@@ -270,6 +322,10 @@ export default function Dashboard({
               </div>
             )}
             <Budget trip={trip} />
+            <Expenses trip={trip} update={update} />
+            <Suspense fallback={null}>
+              <TravelKit trip={trip} update={update} />
+            </Suspense>
           </aside>
         </div>
       </div>

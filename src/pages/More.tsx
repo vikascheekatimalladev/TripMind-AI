@@ -1,21 +1,56 @@
+import { exportTrip, restore } from '../ai/storage'
+import { newId } from '../ai/planner'
 import { useState } from 'react'
 import { ArrowRight, Bookmark, Trash2 } from 'lucide-react'
 import type { Trip } from '../ai/planner'
 import { photo, money } from '../common'
 export function Saved({
   trips,
+  add,
+  update,
   remove,
   view,
 }: {
   trips: Trip[]
+  add: (t: Trip) => boolean
+  update: (t: Trip) => void
   remove: (id: string) => void
   view: (trip: Trip) => void
 }) {
+  const [notice, message] = useState('')
   const [confirm, ask] = useState('')
   return (
     <div className="wrap page">
       <h1>Saved trips</h1>
       <p className="muted mt-2 mb-8">Your itineraries are stored in this browser on this device.</p>
+      <label className="btn w-fit cursor-pointer mb-5 focus-within:outline">
+        Import JSON
+        <input
+          type="file"
+          accept=".json,application/json"
+          className="sr-only"
+          onChange={async (e) => {
+            const file = e.target.files?.[0]
+            if (!file) return
+            e.target.value = ''
+            try {
+              if (file.size > 2000000) throw Error()
+              message(
+                add(restore(JSON.parse(await file.text()), true))
+                  ? 'Imported a copy. Routes and estimates were recalculated.'
+                  : 'Unable to store a copy.',
+              )
+            } catch {
+              message('Invalid or incompatible trip file. Choose a TripMind JSON file up to 2 MB.')
+            }
+          }}
+        />
+      </label>
+      {notice && (
+        <p className="notice mb-4" role="status">
+          {notice}
+        </p>
+      )}
       {!trips.length ? (
         <div className="panel text-center !py-16">
           <Bookmark size={38} className="mx-auto accent mb-5" />
@@ -31,9 +66,17 @@ export function Saved({
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
           {trips.map((t) => (
             <article key={t.id} className="panel !p-0 overflow-hidden">
-              <img src={photo(t.settings.city)} alt="" className="w-full h-44 object-cover" />
+              <img
+                loading="lazy"
+                src={photo(t.settings.city)}
+                alt=""
+                className="w-full h-44 object-cover"
+              />
               <div className="p-5">
-                <h3>{t.settings.city}</h3>
+                <h3>{t.title || t.settings.city}</h3>
+                <p className="text-sm muted">
+                  {t.settings.city} · {t.settings.travellers ?? 1} traveller(s) {t.settings.start}
+                </p>
                 <p className="text-sm mt-2">
                   {t.days.length} day{t.days.length === 1 ? '' : 's'} · {t.settings.pace} ·{' '}
                   {money(t.spent)}
@@ -71,6 +114,29 @@ export function Saved({
                     </>
                   )}
                 </div>
+                <div className="flex gap-3 flex-wrap line-top mt-4 accent font-semibold text-sm">
+                  <button
+                    onClick={() => {
+                      const title = prompt('Trip name', t.title || t.settings.city)?.trim()
+                      if (title) update({ ...t, title: title.slice(0, 90) })
+                    }}
+                  >
+                    Rename
+                  </button>
+                  <button
+                    onClick={() =>
+                      add({
+                        ...t,
+                        id: newId(),
+                        title: ((t.title || t.settings.city) + ' copy').slice(0, 100),
+                      })
+                    }
+                  >
+                    Duplicate
+                  </button>
+                  <a href={'#edit/' + t.id}>Edit</a>
+                  <button onClick={() => exportTrip(t)}>Export JSON</button>
+                </div>
               </div>
             </article>
           ))}
@@ -83,11 +149,15 @@ export function Saved({
 const topics = [
   [
     'The problem',
-    'A list of popular places can leave a traveller with too much driving, missed visits or an unexpected bill. TripMind AI builds a schedule for one person around a local starting point, selected interests, a daily time limit and a total budget.',
+    'A list of popular places can leave a traveller with too much driving, missed visits or an unexpected bill. TripMind AI builds a schedule for a group around a local starting point, selected interests, a daily time limit and a total budget.',
   ],
   [
     'Knowledge representation',
-    'Local JSON describes five destinations, 50 attractions and 15 starting points. Each graph uses a base and ten attractions as nodes. Neighbouring locations have undirected edges weighted in kilometres. The simulated roads are 1.25 times great-circle distance, rounded up to 0.01 km.',
+    'Local JSON describes 25 destinations, 250 attractions and 75 starting points. Each graph uses a base and ten attractions as nodes. Neighbouring locations have undirected edges weighted in kilometres. The simulated roads are 1.25 times great-circle distance, rounded up to 0.01 km.',
+  ],
+  [
+    'Matching destinations',
+    'A weighted heuristic compares sample costs, matched interests, expected climate, available days and group preferences. Compatibility is a score out of 100.',
   ],
   [
     'Search algorithms',
@@ -99,7 +169,7 @@ const topics = [
   ],
   [
     'System architecture',
-    'The React interface collects preferences. TypeScript modules build the graph, search it and schedule visits. SVG displays the network and Recharts displays expenses. LocalStorage keeps saved trips in this browser. All calculations run on your device.',
+    'The React interface collects preferences. TypeScript modules build the graph, search it and schedule visits. SVG displays the network and Recharts displays expenses. LocalStorage keeps saved trips in this browser. Planning runs locally. Optional maps and forecasts use OpenStreetMap and Open-Meteo.',
   ],
   [
     'Estimates and limitations',

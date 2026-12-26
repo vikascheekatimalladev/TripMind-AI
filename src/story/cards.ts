@@ -1,5 +1,5 @@
-import { cities, destinations } from '../ai/graph'
-import { photo } from '../common'
+const cities = ['Hyderabad', 'Vijayawada', 'Visakhapatnam', 'Bengaluru', 'Goa'] as const
+const photo = (city: string) => '/images/' + city.toLowerCase() + '.webp'
 
 const extras = [
   ['golconda', 'chowmahalla'],
@@ -21,7 +21,7 @@ export const cards = [0, 1, 2].flatMap((layer) =>
 
 export const stories = cities.map((city, i) => ({
   city,
-  count: destinations[city].attractions.length,
+  count: 10,
   text: [
     'Trace the arches of Charminar, then lose yourself in the colour and spice of the Old City.',
     'Follow the Krishna River from hillside shrines to the rock-cut chambers of Undavalli.',

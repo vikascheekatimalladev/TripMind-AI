@@ -1,3 +1,4 @@
+import { ticket, count, shift } from '../ai/options'
 import type { Trip } from '../ai/planner'
 import { destinations } from '../ai/graph'
 import { clock, duration, money, selectionReason } from '../common'
@@ -12,7 +13,11 @@ export function TripPrint({ trip }: { trip: Trip }) {
         <img src="/mark.svg" width="24" alt="" />
         TripMind AI
       </div>
-      <h1>{city} itinerary</h1>
+      <h1>{trip.title || city + ' itinerary'}</h1>
+      <p className="muted mt-2">
+        {city} · {count(trip.settings)} traveller(s){' '}
+        {trip.settings.start && ' · ' + trip.settings.start + ' – ' + trip.settings.end}
+      </p>
       <p>
         {trip.days.length} {trip.days.length === 1 ? 'day' : 'days'} · {pace} pace ·{' '}
         {interests.join(' · ')}
@@ -32,11 +37,15 @@ export function TripPrint({ trip }: { trip: Trip }) {
             .join('   ·   ')}
         </p>
       </div>
+      <p>
+        {trip.settings.diet} {trip.settings.access && ' · Confirm step-free access.'} · Recorded
+        expenses ₹{trip.actual?.reduce((s, e) => s + e.amount, 0) ?? 0}
+      </p>
       {trip.warning && <p>{trip.warning}</p>}
       {trip.days.map((day, i) => (
         <section key={i}>
           <h2>
-            Day {i + 1}{' '}
+            Day {i + 1} {trip.settings.start && shift(trip.settings.start, i)}{' '}
             <span>
               {day.visits.length
                 ? duration(day.minutes) +
@@ -67,7 +76,8 @@ export function TripPrint({ trip }: { trip: Trip }) {
                         {a.name}{' '}
                         <span>
                           {' '}
-                          · {duration(a.minutes)} · {a.fee ? money(a.fee) + ' entry' : 'Free entry'}
+                          · {duration(a.minutes)} ·{' '}
+                          {money(ticket(trip.settings, a.fee)) + ' est. group entry'}
                         </span>
                       </h3>
                       <p>{selectionReason(trip.settings, a, leg)}</p>
@@ -84,8 +94,8 @@ export function TripPrint({ trip }: { trip: Trip }) {
         </section>
       ))}
       <p className="print-note">
-        Simulated routes and estimated costs for one traveller. Travel to the destination is
-        excluded. Check local prices and opening times before travelling.
+        Simulated routes and estimated costs for the group. Intercity time excluded. Check local
+        prices and opening times before travelling.
       </p>
     </article>
   )

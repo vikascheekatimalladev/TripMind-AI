@@ -1,7 +1,8 @@
+import { ticket } from './ai/options.ts'
 import { type City, type Attraction } from './ai/graph.ts'
 import { matchingInterests, type Preferences, type Trip, type Leg } from './ai/planner.ts'
 export const photo = (city: City) => '/images/' + city.toLowerCase() + '.webp'
-export const money = (n: number) => '₹' + n.toLocaleString('en-IN')
+export const money = (n: number) => '₹' + n.toLocaleString('en-IN', { maximumFractionDigits: 2 })
 export const duration = (n: number) =>
   [Math.floor(n / 60) ? Math.floor(n / 60) + 'h' : '', n % 60 ? (n % 60) + 'm' : '']
     .join(' ')
@@ -31,7 +32,7 @@ export function selectionReason(p: Preferences, attraction: Attraction, leg: Leg
     ' Allow ' +
     duration(leg.minutes + attraction.minutes) +
     ' and ' +
-    money(leg.fare + attraction.fee) +
+    money(leg.fare + ticket(p, attraction.fee)) +
     ' including the ride here.'
   )
 }
