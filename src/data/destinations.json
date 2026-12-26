@@ -1,0 +1,822 @@
+{
+  "Hyderabad": {
+    "region": "Telangana",
+    "stay": 1200,
+    "starts": [
+      {
+        "name": "Hyderabad Deccan Station",
+        "lat": 17.3924,
+        "lon": 78.4675
+      },
+      {
+        "name": "Secunderabad Junction",
+        "lat": 17.4344,
+        "lon": 78.5013
+      },
+      {
+        "name": "HITEC City",
+        "lat": 17.4435,
+        "lon": 78.3772
+      }
+    ],
+    "attractions": [
+      {
+        "name": "Charminar",
+        "description": "Climb the spiral stairs for a view over the Old City bazaars.",
+        "category": "Heritage",
+        "fee": 25,
+        "minutes": 60,
+        "lat": 17.3616,
+        "lon": 78.4747,
+        "travelCost": 20,
+        "tags": [
+          "Heritage",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Golconda Fort",
+        "description": "Follow the ramparts through stone gateways to a hilltop lookout.",
+        "category": "Heritage",
+        "fee": 30,
+        "minutes": 120,
+        "lat": 17.3833,
+        "lon": 78.4011,
+        "travelCost": 40,
+        "tags": [
+          "Heritage",
+          "Adventure"
+        ]
+      },
+      {
+        "name": "Hussain Sagar",
+        "description": "Walk along Tank Bund and spot the Buddha statue on the water.",
+        "category": "Nature",
+        "fee": 0,
+        "minutes": 75,
+        "lat": 17.4239,
+        "lon": 78.4738,
+        "travelCost": 20,
+        "tags": [
+          "Nature",
+          "Adventure"
+        ]
+      },
+      {
+        "name": "Salar Jung Museum",
+        "description": "Explore galleries of miniature paintings, clocks and carved marble.",
+        "category": "Culture",
+        "fee": 50,
+        "minutes": 120,
+        "lat": 17.3715,
+        "lon": 78.4804,
+        "travelCost": 15,
+        "tags": [
+          "Culture",
+          "Heritage"
+        ]
+      },
+      {
+        "name": "Chowmahalla Palace",
+        "description": "Tour the chandeliered halls and courtyards of the Nizams.",
+        "category": "Heritage",
+        "fee": 100,
+        "minutes": 90,
+        "lat": 17.3578,
+        "lon": 78.4717,
+        "travelCost": 20,
+        "tags": [
+          "Heritage",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Laad Bazaar",
+        "description": "Browse lacquer bangles and sample snacks along the narrow market street.",
+        "category": "Shopping",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 17.3615,
+        "lon": 78.4727,
+        "travelCost": 10,
+        "tags": [
+          "Shopping",
+          "Culture",
+          "Food"
+        ]
+      },
+      {
+        "name": "Birla Mandir",
+        "description": "Visit the white marble temple perched above the city.",
+        "category": "Spirituality",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 17.4062,
+        "lon": 78.4691,
+        "travelCost": 20,
+        "tags": [
+          "Spirituality",
+          "Culture"
+        ]
+      },
+      {
+        "name": "KBR National Park",
+        "description": "Take a shaded trail through scrub forest and look for peacocks.",
+        "category": "Nature",
+        "fee": 45,
+        "minutes": 90,
+        "lat": 17.4222,
+        "lon": 78.4184,
+        "travelCost": 25,
+        "tags": [
+          "Nature",
+          "Adventure"
+        ]
+      },
+      {
+        "name": "Shilparamam",
+        "description": "Meet craftspeople and browse textiles at this open-air arts village.",
+        "category": "Culture",
+        "fee": 60,
+        "minutes": 90,
+        "lat": 17.4526,
+        "lon": 78.3783,
+        "travelCost": 30,
+        "tags": [
+          "Culture",
+          "Shopping"
+        ]
+      },
+      {
+        "name": "Madina Circle",
+        "description": "Try Hyderabadi biryani and tea near the historic market arches.",
+        "category": "Food",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 17.3684,
+        "lon": 78.4758,
+        "travelCost": 10,
+        "tags": [
+          "Food",
+          "Shopping"
+        ]
+      }
+    ]
+  },
+  "Vijayawada": {
+    "region": "Andhra Pradesh",
+    "stay": 950,
+    "starts": [
+      {
+        "name": "Vijayawada Junction",
+        "lat": 16.5186,
+        "lon": 80.6199
+      },
+      {
+        "name": "Benz Circle",
+        "lat": 16.4978,
+        "lon": 80.6548
+      },
+      {
+        "name": "Pandit Nehru Bus Station",
+        "lat": 16.5075,
+        "lon": 80.6136
+      }
+    ],
+    "attractions": [
+      {
+        "name": "Prakasam Barrage",
+        "description": "Take in expansive river views by the gates across the Krishna.",
+        "category": "Nature",
+        "fee": 0,
+        "minutes": 45,
+        "lat": 16.5063,
+        "lon": 80.6008,
+        "travelCost": 10,
+        "tags": [
+          "Nature",
+          "Heritage"
+        ]
+      },
+      {
+        "name": "Kanaka Durga Temple",
+        "description": "Visit the hill shrine on Indrakeeladri overlooking the river.",
+        "category": "Spirituality",
+        "fee": 0,
+        "minutes": 90,
+        "lat": 16.518,
+        "lon": 80.6042,
+        "travelCost": 35,
+        "tags": [
+          "Spirituality",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Undavalli Caves",
+        "description": "Explore rock-cut chambers with carved pillars and a reclining Vishnu.",
+        "category": "Heritage",
+        "fee": 25,
+        "minutes": 75,
+        "lat": 16.4964,
+        "lon": 80.5825,
+        "travelCost": 25,
+        "tags": [
+          "Heritage",
+          "Spirituality"
+        ]
+      },
+      {
+        "name": "Bhavani Island",
+        "description": "Cross the Krishna to a wooded island with waterside recreation.",
+        "category": "Adventure",
+        "fee": 60,
+        "minutes": 150,
+        "lat": 16.5258,
+        "lon": 80.5808,
+        "travelCost": 120,
+        "tags": [
+          "Adventure",
+          "Nature"
+        ]
+      },
+      {
+        "name": "Gandhi Hill",
+        "description": "Walk to the memorial and watch trains below the hill.",
+        "category": "Heritage",
+        "fee": 20,
+        "minutes": 60,
+        "lat": 16.5222,
+        "lon": 80.6161,
+        "travelCost": 20,
+        "tags": [
+          "Heritage",
+          "Nature"
+        ]
+      },
+      {
+        "name": "Bapu Museum",
+        "description": "See ancient coins, sculptures and local archaeological finds.",
+        "category": "Culture",
+        "fee": 30,
+        "minutes": 75,
+        "lat": 16.5108,
+        "lon": 80.63,
+        "travelCost": 10,
+        "tags": [
+          "Culture",
+          "Heritage"
+        ]
+      },
+      {
+        "name": "Kondapalli Fort",
+        "description": "Climb through stone gates and explore a forested hill fort.",
+        "category": "Adventure",
+        "fee": 30,
+        "minutes": 120,
+        "lat": 16.6271,
+        "lon": 80.5254,
+        "travelCost": 50,
+        "tags": [
+          "Adventure",
+          "Heritage"
+        ]
+      },
+      {
+        "name": "Besant Road",
+        "description": "Follow a lively shopping street lined with stores and snack stalls.",
+        "category": "Shopping",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 16.5122,
+        "lon": 80.6272,
+        "travelCost": 10,
+        "tags": [
+          "Shopping",
+          "Food"
+        ]
+      },
+      {
+        "name": "Moghalrajpuram Caves",
+        "description": "Look closely at weathered rock carvings in small cave shrines.",
+        "category": "Heritage",
+        "fee": 10,
+        "minutes": 45,
+        "lat": 16.509,
+        "lon": 80.648,
+        "travelCost": 15,
+        "tags": [
+          "Heritage",
+          "Spirituality"
+        ]
+      },
+      {
+        "name": "MG Road food street",
+        "description": "Stop for spicy Andhra snacks and fresh fruit drinks.",
+        "category": "Food",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 16.5,
+        "lon": 80.6484,
+        "travelCost": 10,
+        "tags": [
+          "Food",
+          "Culture"
+        ]
+      }
+    ]
+  },
+  "Visakhapatnam": {
+    "region": "Andhra Pradesh",
+    "stay": 1100,
+    "starts": [
+      {
+        "name": "Visakhapatnam Junction",
+        "lat": 17.7214,
+        "lon": 83.2897
+      },
+      {
+        "name": "RTC Complex",
+        "lat": 17.7231,
+        "lon": 83.3078
+      },
+      {
+        "name": "MVP Colony",
+        "lat": 17.7415,
+        "lon": 83.336
+      }
+    ],
+    "attractions": [
+      {
+        "name": "RK Beach",
+        "description": "Stroll the promenade with a view of fishing boats and rolling surf.",
+        "category": "Beaches",
+        "fee": 0,
+        "minutes": 90,
+        "lat": 17.714,
+        "lon": 83.3237,
+        "travelCost": 10,
+        "tags": [
+          "Beaches",
+          "Food"
+        ]
+      },
+      {
+        "name": "Kailasagiri",
+        "description": "Look down over the coastline from a landscaped hilltop park.",
+        "category": "Nature",
+        "fee": 20,
+        "minutes": 105,
+        "lat": 17.7495,
+        "lon": 83.3422,
+        "travelCost": 90,
+        "tags": [
+          "Nature",
+          "Adventure"
+        ]
+      },
+      {
+        "name": "INS Kursura Museum",
+        "description": "Step inside a decommissioned submarine and see the crew quarters.",
+        "category": "Heritage",
+        "fee": 70,
+        "minutes": 60,
+        "lat": 17.7179,
+        "lon": 83.3301,
+        "travelCost": 15,
+        "tags": [
+          "Heritage",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Rushikonda Beach",
+        "description": "Visit a broad sandy bay framed by green hills.",
+        "category": "Beaches",
+        "fee": 0,
+        "minutes": 120,
+        "lat": 17.7825,
+        "lon": 83.385,
+        "travelCost": 30,
+        "tags": [
+          "Beaches",
+          "Adventure"
+        ]
+      },
+      {
+        "name": "Yarada Beach",
+        "description": "Enjoy a quieter stretch of sand beyond the harbour.",
+        "category": "Beaches",
+        "fee": 0,
+        "minutes": 105,
+        "lat": 17.651,
+        "lon": 83.27,
+        "travelCost": 45,
+        "tags": [
+          "Beaches",
+          "Nature"
+        ]
+      },
+      {
+        "name": "Simhachalam Temple",
+        "description": "See sculpted stone pillars and the ornate gopuram of a hill shrine.",
+        "category": "Spirituality",
+        "fee": 0,
+        "minutes": 90,
+        "lat": 17.766,
+        "lon": 83.25,
+        "travelCost": 50,
+        "tags": [
+          "Spirituality",
+          "Heritage"
+        ]
+      },
+      {
+        "name": "Tenneti Park",
+        "description": "Follow the steps through seaside gardens to a rocky viewpoint.",
+        "category": "Nature",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 17.746,
+        "lon": 83.351,
+        "travelCost": 10,
+        "tags": [
+          "Nature",
+          "Beaches"
+        ]
+      },
+      {
+        "name": "Borra Caves",
+        "description": "Walk through limestone caverns beneath the Eastern Ghats.",
+        "category": "Adventure",
+        "fee": 80,
+        "minutes": 90,
+        "lat": 18.28,
+        "lon": 83.04,
+        "travelCost": 60,
+        "tags": [
+          "Adventure",
+          "Nature"
+        ]
+      },
+      {
+        "name": "Jagadamba Junction",
+        "description": "Browse local shops and sample street food in the commercial centre.",
+        "category": "Shopping",
+        "fee": 0,
+        "minutes": 75,
+        "lat": 17.711,
+        "lon": 83.302,
+        "travelCost": 10,
+        "tags": [
+          "Shopping",
+          "Food"
+        ]
+      },
+      {
+        "name": "TU 142 Aircraft Museum",
+        "description": "Discover naval aviation through an aircraft and its equipment.",
+        "category": "Culture",
+        "fee": 70,
+        "minutes": 60,
+        "lat": 17.719,
+        "lon": 83.33,
+        "travelCost": 15,
+        "tags": [
+          "Culture",
+          "Heritage"
+        ]
+      }
+    ]
+  },
+  "Bengaluru": {
+    "region": "Karnataka",
+    "stay": 1400,
+    "starts": [
+      {
+        "name": "Majestic Station",
+        "lat": 12.977,
+        "lon": 77.572
+      },
+      {
+        "name": "MG Road Metro",
+        "lat": 12.9756,
+        "lon": 77.6066
+      },
+      {
+        "name": "Koramangala",
+        "lat": 12.9352,
+        "lon": 77.6245
+      }
+    ],
+    "attractions": [
+      {
+        "name": "Vidhana Soudha",
+        "description": "View the imposing granite facade and domes from the public street.",
+        "category": "Heritage",
+        "fee": 0,
+        "minutes": 45,
+        "lat": 12.9797,
+        "lon": 77.5907,
+        "travelCost": 15,
+        "tags": [
+          "Heritage",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Bengaluru Palace",
+        "description": "Walk through royal rooms with stained glass and carved wood.",
+        "category": "Heritage",
+        "fee": 260,
+        "minutes": 90,
+        "lat": 12.9988,
+        "lon": 77.5921,
+        "travelCost": 30,
+        "tags": [
+          "Heritage",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Cubbon Park",
+        "description": "Wander under rain trees past red colonial buildings.",
+        "category": "Nature",
+        "fee": 0,
+        "minutes": 90,
+        "lat": 12.9763,
+        "lon": 77.5929,
+        "travelCost": 10,
+        "tags": [
+          "Nature",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Lalbagh Botanical Garden",
+        "description": "Explore the glasshouse, lake and ancient rock formations.",
+        "category": "Nature",
+        "fee": 30,
+        "minutes": 120,
+        "lat": 12.9507,
+        "lon": 77.5848,
+        "travelCost": 20,
+        "tags": [
+          "Nature",
+          "Heritage"
+        ]
+      },
+      {
+        "name": "Commercial Street",
+        "description": "Look for fabrics, shoes and jewellery in colourful lanes.",
+        "category": "Shopping",
+        "fee": 0,
+        "minutes": 90,
+        "lat": 12.9822,
+        "lon": 77.6083,
+        "travelCost": 15,
+        "tags": [
+          "Shopping",
+          "Food"
+        ]
+      },
+      {
+        "name": "ISKCON Temple",
+        "description": "Visit the prayer halls and terraces of a modern hilltop temple.",
+        "category": "Spirituality",
+        "fee": 0,
+        "minutes": 75,
+        "lat": 13.01,
+        "lon": 77.551,
+        "travelCost": 25,
+        "tags": [
+          "Spirituality",
+          "Culture"
+        ]
+      },
+      {
+        "name": "VV Puram Food Street",
+        "description": "Taste crisp dosas and local sweets at Bengaluru food stalls.",
+        "category": "Food",
+        "fee": 0,
+        "minutes": 75,
+        "lat": 12.951,
+        "lon": 77.5774,
+        "travelCost": 15,
+        "tags": [
+          "Food",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Bannerghatta Biological Park",
+        "description": "Explore wildlife exhibits and a butterfly garden.",
+        "category": "Adventure",
+        "fee": 110,
+        "minutes": 180,
+        "lat": 12.8006,
+        "lon": 77.5772,
+        "travelCost": 60,
+        "tags": [
+          "Adventure",
+          "Nature"
+        ]
+      },
+      {
+        "name": "Tipu Sultan’s Summer Palace",
+        "description": "Study the painted arches and teak columns of the summer residence.",
+        "category": "Heritage",
+        "fee": 25,
+        "minutes": 60,
+        "lat": 12.9593,
+        "lon": 77.5736,
+        "travelCost": 15,
+        "tags": [
+          "Heritage",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Ulsoor Lake",
+        "description": "Take in tree-covered islands along the lakeside paths.",
+        "category": "Nature",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 12.982,
+        "lon": 77.622,
+        "travelCost": 10,
+        "tags": [
+          "Nature",
+          "Adventure"
+        ]
+      }
+    ]
+  },
+  "Goa": {
+    "region": "West coast",
+    "stay": 1600,
+    "starts": [
+      {
+        "name": "Panjim Bus Stand",
+        "lat": 15.4985,
+        "lon": 73.8345
+      },
+      {
+        "name": "Mapusa Bus Stand",
+        "lat": 15.59,
+        "lon": 73.812
+      },
+      {
+        "name": "Madgaon Junction",
+        "lat": 15.267,
+        "lon": 73.9706
+      }
+    ],
+    "attractions": [
+      {
+        "name": "Palolem Beach",
+        "description": "Walk the palm-lined crescent of sand and watch fishing boats offshore.",
+        "category": "Beaches",
+        "fee": 0,
+        "minutes": 120,
+        "lat": 15.01,
+        "lon": 74.0232,
+        "travelCost": 30,
+        "tags": [
+          "Beaches",
+          "Nature"
+        ]
+      },
+      {
+        "name": "Fort Aguada",
+        "description": "Explore a coastal fort and its lighthouse above the Arabian Sea.",
+        "category": "Heritage",
+        "fee": 25,
+        "minutes": 75,
+        "lat": 15.492,
+        "lon": 73.773,
+        "travelCost": 30,
+        "tags": [
+          "Heritage",
+          "Adventure"
+        ]
+      },
+      {
+        "name": "Baga Beach",
+        "description": "Enjoy a lively shoreline with water sports and beach cafés.",
+        "category": "Beaches",
+        "fee": 0,
+        "minutes": 105,
+        "lat": 15.5562,
+        "lon": 73.7515,
+        "travelCost": 25,
+        "tags": [
+          "Beaches",
+          "Adventure",
+          "Food"
+        ]
+      },
+      {
+        "name": "Basilica of Bom Jesus",
+        "description": "Step inside a laterite church with an intricately carved altar.",
+        "category": "Heritage",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 15.5009,
+        "lon": 73.9116,
+        "travelCost": 15,
+        "tags": [
+          "Heritage",
+          "Spirituality",
+          "Culture"
+        ]
+      },
+      {
+        "name": "Anjuna Flea Market",
+        "description": "Browse handmade jewellery and colourful textiles at the seasonal market.",
+        "category": "Shopping",
+        "fee": 0,
+        "minutes": 90,
+        "lat": 15.573,
+        "lon": 73.741,
+        "travelCost": 20,
+        "tags": [
+          "Shopping",
+          "Culture",
+          "Food"
+        ]
+      },
+      {
+        "name": "Fontainhas",
+        "description": "Wander through pastel lanes lined with tiled roofs and bakeries.",
+        "category": "Culture",
+        "fee": 0,
+        "minutes": 75,
+        "lat": 15.495,
+        "lon": 73.831,
+        "travelCost": 10,
+        "tags": [
+          "Culture",
+          "Heritage",
+          "Food"
+        ]
+      },
+      {
+        "name": "Chapora Fort",
+        "description": "Climb to ruined walls with sweeping views of the river mouth.",
+        "category": "Adventure",
+        "fee": 0,
+        "minutes": 75,
+        "lat": 15.606,
+        "lon": 73.736,
+        "travelCost": 30,
+        "tags": [
+          "Adventure",
+          "Heritage"
+        ]
+      },
+      {
+        "name": "Colva Beach",
+        "description": "Enjoy soft sand and casual Goan food along the beachfront.",
+        "category": "Beaches",
+        "fee": 0,
+        "minutes": 90,
+        "lat": 15.279,
+        "lon": 73.915,
+        "travelCost": 20,
+        "tags": [
+          "Beaches",
+          "Food"
+        ]
+      },
+      {
+        "name": "Salim Ali Bird Sanctuary",
+        "description": "Watch for kingfishers along mangrove creeks on Chorao Island.",
+        "category": "Nature",
+        "fee": 20,
+        "minutes": 105,
+        "lat": 15.517,
+        "lon": 73.875,
+        "travelCost": 80,
+        "tags": [
+          "Nature",
+          "Adventure"
+        ]
+      },
+      {
+        "name": "Mangeshi Temple",
+        "description": "Visit the courtyard and tiered lamp tower surrounded by greenery.",
+        "category": "Spirituality",
+        "fee": 0,
+        "minutes": 60,
+        "lat": 15.444,
+        "lon": 73.966,
+        "travelCost": 20,
+        "tags": [
+          "Spirituality",
+          "Culture"
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,262 @@
+import { useState } from 'react'
+import { PieChart, Pie, Tooltip, ResponsiveContainer } from 'recharts'
+import {
+  Bookmark,
+  RefreshCw,
+  Car,
+  GitCompareArrows,
+  Check,
+  Pencil,
+  Printer,
+  Route,
+  Clock,
+  Wallet,
+  Coins,
+  MapPin,
+} from 'lucide-react'
+import { destinations, makeGraph } from '../ai/graph'
+import type { Trip, Leg } from '../ai/planner'
+import { Network } from '../components/Network'
+import { TripPrint } from '../components/TripPrint'
+import { clock, money, duration, selectionReason, type Generate } from '../common'
+const colors = ['#0c9984', '#5376c6', '#ed9e50', '#b084ce']
+function Budget({ trip }: { trip: Trip }) {
+  const data = Object.entries(trip.costs).map(([name, value], i) => ({
+    name,
+    value,
+    fill: colors[i],
+  }))
+  return (
+    <div className="panel">
+      <h3>Budget breakdown</h3>
+      <div className="relative h-48 my-3">
+        <div className="absolute inset-0 flex flex-col items-center justify-center text-sm pointer-events-none">
+          <strong className="text-lg">{money(trip.spent)}</strong>Estimated
+        </div>
+        <ResponsiveContainer width="100%" height="100%">
+          <PieChart>
+            <Pie
+              data={data}
+              dataKey="value"
+              nameKey="name"
+              innerRadius={63}
+              outerRadius={88}
+              stroke="var(--paper)"
+              paddingAngle={2}
+            />
+            <Tooltip formatter={(v) => money(Number(v))} contentStyle={{ borderRadius: 10 }} />
+          </PieChart>
+        </ResponsiveContainer>
+      </div>
+      {data.map(({ name, value, fill }) => (
+        <div key={name} className="flex items-center gap-2 text-sm mt-3">
+          <i className="swatch" style={{ background: fill }} />
+          {name}
+          <strong className="ml-auto">{money(value)}</strong>
+        </div>
+      ))}
+      <p className="line-top mt-4 muted text-sm">
+        Total budget · {money(trip.settings.budget)}
+        <br />
+        Transport includes local access costs. All times, distances and prices are estimates.
+      </p>
+    </div>
+  )
+}
+
+export default function Dashboard({
+  trip,
+  saved,
+  save,
+  generate,
+}: {
+  trip: Trip
+  saved: boolean
+  save: () => void
+  generate: Generate
+}) {
+  const [index, setIndex] = useState(0)
+  const [segment, inspect] = useState(-1)
+  const { city, base, budget, pace, interests } = trip.settings
+  const { attractions, starts } = destinations[city]
+  const graph = makeGraph(city, base)
+  const day = trip.days[index]
+  const legs = [...day.visits.map((v) => v.leg), day.back]
+  const path = segment < 0 ? [0, ...legs.flatMap((l) => l.path.slice(1))] : legs[segment].path
+  const legRow = (l: Leg, i: number) => (
+    <button
+      className="leg"
+      aria-pressed={segment === i}
+      onClick={() => {
+        inspect(segment === i ? -1 : i)
+        document.getElementById('route')?.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+      }}
+    >
+      <Car size={16} />
+      {l.km.toFixed(1)} km · {duration(l.minutes)} · {money(l.fare)}{' '}
+      <span>{segment === i ? 'Full route' : 'Show leg'}</span>
+    </button>
+  )
+  return (
+    <>
+      <TripPrint trip={trip} />
+      <div className="wrap page">
+        <div className="flex justify-between flex-wrap items-center gap-4">
+          <div>
+            <p className="accent font-semibold text-sm mb-2">
+              {trip.days.length} day{trip.days.length === 1 ? '' : 's'} · {pace} pace
+            </p>
+            <h1>{city} itinerary</h1>
+            <p className="mt-2 muted">{interests.join(' · ')}</p>
+          </div>
+          <div className="flex gap-2 flex-wrap">
+            <a className="btn" href={'#edit/' + trip.id}>
+              <Pencil size={16} />
+              Edit
+            </a>
+            <button className="btn" onClick={() => generate(trip.settings, trip.variant + 1, trip)}>
+              <RefreshCw size={16} />
+              Regenerate
+            </button>
+            <button
+              className="btn"
+              onClick={() => window.print()}
+              title="Choose Save as PDF in the print dialog"
+            >
+              <Printer size={16} /> Print / PDF
+            </button>
+            <button className="btn primary" onClick={save} disabled={saved}>
+              {saved ? <Check size={17} /> : <Bookmark size={17} />}
+              {saved ? 'Saved' : 'Save trip'}
+            </button>
+          </div>
+        </div>
+        {trip.warning && <p className="notice mt-5">{trip.warning}</p>}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-6">
+          {[
+            [Route, 'Travel distance', trip.km.toFixed(1) + ' km'],
+            [Clock, 'Travel time', duration(trip.travelMinutes)],
+            [Wallet, 'Est. expenses', money(trip.spent)],
+            [Coins, 'Remaining', money(budget - trip.spent)],
+          ].map(([Icon, title, value]) => (
+            <div className="panel stat" key={String(title)}>
+              <Icon size={21} className="accent" />
+              <div>
+                <span className="muted text-sm">{String(title)}</span>
+                <h3>{String(value)}</h3>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="grid lg:grid-cols-[1.55fr_1fr] gap-6 items-start">
+          <section className="panel">
+            <div className="flex flex-wrap gap-2 mb-5">
+              {trip.days.map((_, i) => (
+                <button
+                  key={i}
+                  className="option"
+                  aria-pressed={i === index}
+                  onClick={() => {
+                    setIndex(i)
+                    inspect(-1)
+                  }}
+                >
+                  Day {i + 1}
+                </button>
+              ))}
+            </div>
+            {!day.visits.length ? (
+              <p className="muted">
+                Free day. Adjust your budget or pace to try fitting in more visits.
+              </p>
+            ) : (
+              <>
+                <p className="muted text-sm mb-6">
+                  {day.visits.length} stops · {duration(day.minutes)} including travel ·{' '}
+                  {money(day.expense)} travel &amp; entry
+                </p>
+                <p className="flex items-center gap-2 font-semibold text-sm">
+                  <MapPin size={17} className="accent" />
+                  9:00 AM · {starts[base].name}
+                </p>
+                {day.visits.map(({ node, arrival, departure, leg }, i) => {
+                  const a = attractions[node - 1]
+                  return (
+                    <div key={node}>
+                      {legRow(leg, i)}
+                      <div className="flex items-start gap-3">
+                        <span className="number">{i + 1}</span>
+                        <div>
+                          <p className="text-sm font-semibold accent">
+                            {clock(arrival)} – {clock(departure)}
+                          </p>
+                          <h3 className="mt-1">{a.name}</h3>
+                          <p className="muted text-sm mt-1">{a.description}</p>
+                          <p className="text-sm mt-2">
+                            <strong className="accent">Why this stop? </strong>
+                            {selectionReason(trip.settings, a, leg)}
+                          </p>
+                          <p className="text-sm mt-2">
+                            {a.category} · {duration(a.minutes)} ·{' '}
+                            {a.fee ? money(a.fee) + ' entry' : 'Free entry'}
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  )
+                })}
+                {legRow(day.back, day.visits.length)}
+                <p className="flex items-center gap-2 font-semibold text-sm">
+                  <MapPin size={17} className="accent" />
+                  {clock(day.minutes)} · Return to {starts[base].name}
+                </p>
+              </>
+            )}
+          </section>
+          <aside className="space-y-6 min-w-0">
+            {day.visits.length > 0 && (
+              <div className="panel" id="route">
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <h3>Day {index + 1} route</h3>
+                  {segment >= 0 && (
+                    <button className="accent text-sm font-semibold" onClick={() => inspect(-1)}>
+                      Full route
+                    </button>
+                  )}
+                </div>
+                <Network
+                  key={index + '-' + segment}
+                  graph={graph}
+                  path={path}
+                  start={path[0]}
+                  stops={day.visits.map((v) => v.node)}
+                />
+                <p className="muted text-sm mt-4">
+                  {path.map((n) => graph.points[n].name).join(' → ')}
+                </p>
+                <p className="text-xs muted mt-2">
+                  S = base · Numbers = visits · Dots = other nodes, including pass-throughs
+                </p>
+                <a
+                  href={
+                    '#compare/' +
+                    trip.id +
+                    '/' +
+                    path[0] +
+                    '/' +
+                    (segment < 0 ? day.visits[0].node : path.at(-1))
+                  }
+                  className="btn w-full mt-5"
+                >
+                  <GitCompareArrows size={18} />
+                  Compare {segment < 0 ? 'first' : 'this'} leg
+                </a>
+              </div>
+            )}
+            <Budget trip={trip} />
+          </aside>
+        </div>
+      </div>
+    </>
+  )
+}
