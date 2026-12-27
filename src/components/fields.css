@@ -1,0 +1,128 @@
+.trip-duration,
+.trip-date {
+  display: grid;
+  align-items: center;
+  margin-top: 8px;
+  height: 48px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 450;
+}
+
+.trip-duration {
+  position: relative;
+}
+
+.trip-duration svg {
+  position: absolute;
+  pointer-events: none;
+}
+
+.trip-duration svg:first-child {
+  left: 12px;
+}
+
+.trip-duration svg:last-child {
+  right: 12px;
+}
+
+.trip-duration svg,
+.trip-date svg {
+  color: var(--muted);
+}
+
+.trip-duration select,
+.trip-date input[type='date'] {
+  appearance: none;
+  -webkit-appearance: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-radius: inherit;
+  line-height: normal;
+  color: var(--ink);
+  -webkit-text-fill-color: currentColor;
+}
+
+.trip-duration select {
+  padding-inline: 38px;
+}
+
+.trip-duration:focus-within,
+.trip-date:focus-within {
+  outline: 3px solid #22c9aa;
+  outline-offset: 3px;
+}
+
+.trip-duration select:focus,
+.trip-date input:focus {
+  outline: none;
+}
+
+/* Keep the native picker and keyboard editor. Safari draws a blue date even
+   when empty, so use a consistent resting label in the same grid cell. */
+.trip-date input,
+.trip-date span {
+  grid-area: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.trip-date span {
+  pointer-events: none;
+  padding-inline: 12px;
+}
+
+.trip-date input {
+  cursor: pointer;
+  opacity: 0;
+}
+
+.trip-date input:disabled {
+  cursor: default;
+  opacity: 0;
+}
+
+.trip-date:has(input:disabled) {
+  background: var(--bg);
+}
+
+.trip-date input:disabled + span,
+.trip-date input:not([value]) + span,
+.trip-date input[value=''] + span {
+  color: var(--muted);
+}
+
+.trip-date input:is(:focus, :invalid):enabled {
+  opacity: 1;
+}
+
+.trip-date input:is(:focus, :invalid):enabled + span {
+  visibility: hidden;
+}
+
+.trip-date input::-webkit-date-and-time-value {
+  margin: 0;
+  text-align: left;
+}
+
+.clear-dates {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (pointer: coarse) {
+  .trip-duration select,
+  .trip-date input[type='date'] {
+    font-size: 16px;
+  }
+}

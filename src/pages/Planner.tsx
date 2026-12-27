@@ -1,7 +1,6 @@
 import { Choice, Dates } from '../components/Fields'
 import {
   unitCount,
-  shift,
   rates,
   count,
   modes,
@@ -24,7 +23,6 @@ import {
   MapPin,
   Check,
   IndianRupee,
-  CalendarDays,
   Info,
 } from 'lucide-react'
 import { cities, destinations, type City } from '../ai/graph'
@@ -129,35 +127,7 @@ export default function Planner({
                 />
               </div>
             </label>
-            <label>
-              Trip duration
-              <div className="relative">
-                <CalendarDays size={17} className="field-icon" />
-                <select
-                  className="indent-icon"
-                  value={p.days}
-                  onChange={(e) =>
-                    update({
-                      days: +e.target.value,
-                      end: p.start ? shift(p.start, +e.target.value - 1) : undefined,
-                    })
-                  }
-                >
-                  {Array.from({ length: 7 }, (_, i) => (
-                    <option value={i + 1} key={i}>
-                      {i + 1} day{i ? 's' : ''}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </label>
-            <Dates
-              start={p.start}
-              days={p.days}
-              change={(start, days) =>
-                update({ start, days, end: start ? shift(start, days - 1) : undefined })
-              }
-            />
+            <Dates start={p.start} days={p.days} change={update} />
             <Choice
               label="Group type"
               options={modes}
