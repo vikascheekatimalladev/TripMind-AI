@@ -12,8 +12,8 @@ Plan a trip across **25 destinations and 250 attractions**. Choose a budget, pac
 
 | Edition | Experience | Source | Live demo |
 | --- | --- | --- | --- |
-| **Cinematic** | Scroll through floating photographs, a rotating carousel, a mosaic and an interactive city explorer. | [`main`](https://github.com/vikascheekatimalladev/TripMind-AI/tree/main) | Pending deployment |
-| **Lite** | Search a responsive destination grid or open the planner from a photographic homepage. Uses native scrolling and CSS transitions. | [`lite`](https://github.com/vikascheekatimalladev/TripMind-AI/tree/lite) | Pending deployment |
+| **Cinematic** | Scroll through floating photographs, a rotating carousel, a mosaic and an interactive city explorer. | [`main`](https://github.com/vikascheekatimalladev/TripMind-AI/tree/main) | [Open Cinematic](https://tripmind-ai-seven.vercel.app/) |
+| **Lite** | Search a responsive destination grid or open the planner from a photographic homepage. Uses native scrolling and CSS transitions. | [`lite`](https://github.com/vikascheekatimalladev/TripMind-AI/tree/lite) | [Open Lite](https://tripmind-lite.vercel.app/) |
 
 Both editions share the same planning engine, dataset, trip format and travel tools. This branch contains **Cinematic**.
 
@@ -166,8 +166,10 @@ See the [technical guide](PROJECT_GUIDE.md) for worked assumptions, stay scoring
 
 ## Deployment
 
-1. Create separate static-site projects for `main` and `lite`. Serve each at its own domain root because the app uses root-relative assets and hash navigation.
-2. Use Node.js 24. Install with `npm ci`, run `npm test`, build with `npm run build` and publish only `dist/`.
+The public sites run on Vercel. The `tripmind-ai` project serves the Cinematic build from `main`, and `tripmind-lite` serves Lite from `lite`. The GitHub repository stays private.
+
+1. Use separate Vercel projects for the two branches. Serve each at its own domain root. Routes such as `/#plan/Goa` load the root document on refresh, so no catch-all rewrite is needed.
+2. Use Node.js 24 and the Vite preset. [vercel.json](vercel.json) defines the build settings. Install with `npm ci`, run `npm test`, build with `npm run build` and publish only `dist/`.
 3. Set the other edition’s URL in the build environment. For local configuration, copy [.env.example](.env.example) to `.env.local`.
 
    | Build | Public variable | Value |
@@ -175,7 +177,7 @@ See the [technical guide](PROJECT_GUIDE.md) for worked assumptions, stay scoring
    | Cinematic | `VITE_LITE_URL` | Absolute HTTPS URL of Lite |
    | Lite | `VITE_CINEMATIC_URL` | Absolute HTTPS URL of Cinematic |
 
-4. Rebuild after setting the URLs. Verify both footer switches, a generated itinerary, refresh and JSON import. Replace the two **Pending deployment** entries above with the verified demo links in both branches.
+4. Rebuild after setting the URLs. Verify both footer switches, a generated itinerary, refresh and JSON import. If an address changes, update the other project’s variable and the demo links in both READMEs.
 
 Vite embeds these variables in the client bundle. Keep credentials out of them. Outside loopback hosts, the switch is hidden when its target is missing or invalid.
 
