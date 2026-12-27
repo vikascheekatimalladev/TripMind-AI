@@ -25,21 +25,43 @@ export type Options = {
   allocation?: number
 }
 export const count = (p: Options) => p.travellers ?? 1
-export const dayMs = 86400000
-export function shift(date: string, days: number) {
-  return new Date(Date.parse(date) + days * dayMs).toISOString().slice(0, 10)
+const dayMs = 86400000
+export const maxTripDays = 7
+export const minStart = '1900-01-01'
+// Leave room for the last six days within a four-digit year.
+export const maxStart = '9998-12-31'
+function checkStart(start: string) {
+  if (start < minStart || start > maxStart) throw Error('Select valid dates.')
 }
-export function dateRange(start: string, end: string) {
+
+// Treat calendar dates as UTC midnights, independent of the device time zone and DST.
+function midnight(date: string) {
+  const ms = Date.parse(date + 'T00:00:00Z')
   if (
-    ![start, end].every(
-      (d) => /^\d{4}-\d\d-\d\d$/.test(d) && Number.isFinite(Date.parse(d)) && shift(d, 0) === d,
-    )
+    !/^\d{4}-\d{2}-\d{2}$/.test(date) ||
+    !Number.isFinite(ms) ||
+    new Date(ms).toISOString().slice(0, 10) !== date
   )
     throw Error('Select valid dates.')
-  const days = 1 + (Date.parse(end) - Date.parse(start)) / dayMs
-  if (days < 1 || days > 7)
+  return ms
+}
+export function shift(date: string, days: number) {
+  const result = new Date(midnight(date) + days * dayMs).toISOString()
+  if (result.startsWith('+') || result.startsWith('-')) throw Error('Select valid dates.')
+  return result.slice(0, 10)
+}
+export function dateRange(start: string, end: string) {
+  checkStart(start)
+  const days = 1 + (midnight(end) - midnight(start)) / dayMs
+  if (days < 1 || days > maxTripDays)
     throw Error('End date must be within seven days including the start date.')
   return days
+}
+export function tripDates(start: string | undefined, days: number) {
+  if (!Number.isInteger(days) || days < 1 || days > maxTripDays)
+    throw Error('Choose a trip of 1 to 7 days.')
+  if (start) checkStart(start)
+  return { start: start || undefined, days, end: start ? shift(start, days - 1) : undefined }
 }
 export function validateOptions(p: Preferences) {
   if (

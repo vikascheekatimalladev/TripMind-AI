@@ -86,21 +86,11 @@ export default function Explore({
                 onChange={(e) => patch({ budget: +e.target.value })}
               />
             </label>
-            <label>
-              Travel days
-              <input
-                required
-                type="number"
-                min={1}
-                max={7}
-                value={query.days || ''}
-                onChange={(e) => patch({ days: +e.target.value })}
-              />
-            </label>
             <Dates
-              days={query.days || 1}
+              durationLabel="Travel days"
+              days={query.days}
               start={query.start}
-              change={(start, days) => patch({ start, days })}
+              change={({ start, days }) => patch({ start, days })}
             />
             <Choice
               label="Starting city"
